@@ -56,10 +56,12 @@ facts:
     text: 6–12 people
   - label: Price
     text: €1,500 per person, €1,350 for alumni or early-bird bookings (see registration)
+    web_note: In-house pricing available on request.
   - label: Registration
     only: flyer   # on the website the Registration section says this
     text: "[www.systems42.org/training](https://systems42.org/training/) or by email to [info@systems42.org](mailto:info@systems42.org)"
   - label: Language
+    web_label: Available languages
     text: German / English
   - label: Who it is for
     list:
@@ -76,6 +78,7 @@ facts:
       - Gernot Starke
       - Peter Gerstbach
   - label: Format
+    web_label: Formats
     list:
       - Public
       - In-house

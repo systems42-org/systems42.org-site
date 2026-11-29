@@ -63,10 +63,12 @@ facts:
     text: 6–12 Personen
   - label: Preis
     text: € 1.500,- pro Person, € 1.350,- für Alumni oder Frühbucher (siehe Anmeldung)
+    web_note: Preise für Inhouse-Schulungen auf Anfrage.
   - label: Anmeldung
     only: flyer   # on the website the Registration section says this
     text: "[www.systems42.org/training](https://systems42.org/training/) oder per E-Mail an [info@systems42.org](mailto:info@systems42.org)"
   - label: Sprache
+    web_label: Verfügbare Sprachen
     text: Deutsch / Englisch
   - label: Zielgruppe
     list:
@@ -83,6 +85,7 @@ facts:
       - Gernot Starke
       - Peter Gerstbach
   - label: Format
+    web_label: Formate
     list:
       - Offen
       - Inhouse
