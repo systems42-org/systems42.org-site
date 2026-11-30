@@ -8,4 +8,4 @@ description: "Real projects run through Capture, Inspect and Clarify, with their
 
 We are currently running several example projects through Capture, Inspect and Clarify. As soon as the results are solid, the specs and what we learned from them will be published here.
 
-<div class="callout"><strong>What an example will contain</strong><p>The raw input, the resulting spec in its eighteen sections, the issues the Inspect loop found, the decisions taken in Clarify, and the code that was generated from it.</p></div>
+<div class="callout"><strong>What an example will contain</strong><p>The raw input, the resulting spec in its seventeen sections, the issues the Inspect loop found, the decisions taken in Clarify, and the code that was generated from it.</p></div>

@@ -23,7 +23,7 @@ The first `make dev` creates `Gemfile.lock` (via `make lock`) and builds the Doc
 | Top navigation and the "More" menu | `_data/nav.yml` (`primary` and `more`) |
 | 42 family members | `_data/family.yml` |
 | Seminars | `_data/events.yml` |
-| The 18 spec sections | `_data/sections.yml` |
+| The 17 spec sections | `_data/sections.yml` |
 | Blog posts | `_posts/YYYY-MM-DD-slug.md`, layout `post`; `_drafts/` holds an example |
 | Search | `search.json` (built by Jekyll) + lunr.js in `assets/js/`; Cmd-K / Ctrl-K or the magnifier opens it; `/search/` shows all results |
 | Logo | The helix logo: `assets/img/logo.svg` (dark version, for the masthead and footer on `--ink`), `logo-light.svg` (for light backgrounds: flyer, link preview image), `favicon.svg` (light version, used on light and dark tab bars). The PNG/ICO icons (`logo-512.png`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png` on white) are made from the finished logo files, not from the SVG here. The link preview image `og-image.png` (1200x630: headline, the three loops, logo) is rendered by `npm run og-image` from `scripts/og-image.html` and `_includes/loops/*.svg`. |

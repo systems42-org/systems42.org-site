@@ -1,4 +1,5 @@
-# The 18 sections of the systems42 spec. owner: req, arc or common
+# The 17 sections of the systems42 spec. owner: req, arc or common.
+# The ids double as CSS grid areas (r1, a2, c7, ...); the layout lives in _sass/_home.scss.
 groups:
   - name: req42
     owner: req
@@ -7,7 +8,6 @@ groups:
       - {id: R2, title: Resources & Staff}
       - {id: R3, title: Functional Requirements}
       - {id: R4, title: Supporting Models}
-      - {id: R5, title: Team Structure}
       - {id: R6, title: Roadmap}
   - name: arc42
     owner: arc
@@ -17,7 +17,6 @@ groups:
       - {id: A3, title: Deployment View}
       - {id: A4, title: Runtime View}
       - {id: A5, title: Crosscutting Concepts}
-      - {id: A6, title: Architecture Decisions}
   - name: Common
     owner: common
     sections:
@@ -27,3 +26,4 @@ groups:
       - {id: C4, title: Stakeholders}
       - {id: C5, title: Domain Terms}
       - {id: C6, title: Risks & Assumptions}
+      - {id: C7, title: Decisions}
