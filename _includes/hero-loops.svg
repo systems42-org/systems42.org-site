@@ -1,21 +1,21 @@
 {% comment %}
   Hero figure of the home page: the three loops, each leaving and re-entering the one spec.
   The ring is drawn in the top position around the centre (244 200) and placed rotated by
-  60 (Capture, upper right), 180 (Resolve, bottom) and 300 degrees (Clarify, upper left).
+  300 (Capture, upper left), 180 (Resolve, bottom) and 60 degrees (Clarify, upper right).
   Five dots orbit the rings; .o2 marks the second dot on a ring, .blue the two blue ones.
   Loop names and drivers repeat _data/home.yml (loops.items); keep them in step.
   The spec tile repeats the section grid: 6 req42, 6 arc42, 6 common.
   Styles: _sass/_home.scss (.hero-loops).
 {% endcomment %}
 <svg class="hero-loops" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 460" role="img" aria-labelledby="t-hero-loops">
-  <title id="t-hero-loops">Three loops run through one spec of eighteen sections: Clarify (humans and AI together), Capture (AI, started by a human) and Resolve (AI, started by humans).</title>
+  <title id="t-hero-loops">Three loops run through one spec of eighteen sections: Capture (AI, started by a human), Clarify (humans and AI together) and Resolve (AI, started by humans).</title>
   <defs>
     <marker id="hl-arrow" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 16 16"><path class="head" d="M3 2 L12 8 L3 14"/></marker>
   </defs>
 
-  <g class="l1" transform="rotate(60 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
+  <g class="l1" transform="rotate(300 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
   <g class="l2" transform="rotate(180 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g></g>
-  <g class="l3" transform="rotate(300 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
+  <g class="l3" transform="rotate(60 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
 
   <rect class="tile" x="190" y="160" width="108" height="80" rx="9"/>
   <text class="tile-label" x="244" y="179">One spec</text>
@@ -25,10 +25,10 @@
     <g class="fuse"><rect x="199" y="217.2" width="12" height="12" rx="2.5"/><rect x="214.6" y="217.2" width="12" height="12" rx="2.5"/><rect x="230.2" y="217.2" width="12" height="12" rx="2.5"/><rect x="245.8" y="217.2" width="12" height="12" rx="2.5"/><rect x="261.4" y="217.2" width="12" height="12" rx="2.5"/><rect x="277" y="217.2" width="12" height="12" rx="2.5"/></g>
   </g>
 
-  <text class="name" x="116" y="120">Clarify</text>
-  <text class="driver" y="144"><tspan x="116">Humans and AI</tspan><tspan x="116" dy="19">together</tspan></text>
-  <text class="name" x="372" y="120">Capture</text>
-  <text class="driver" y="144"><tspan x="372">AI, started</tspan><tspan x="372" dy="19">by a human</tspan></text>
+  <text class="name" x="116" y="120">Capture</text>
+  <text class="driver" y="144"><tspan x="116">AI, started</tspan><tspan x="116" dy="19">by a human</tspan></text>
+  <text class="name" x="372" y="120">Clarify</text>
+  <text class="driver" y="144"><tspan x="372">Humans and AI</tspan><tspan x="372" dy="19">together</tspan></text>
   <text class="name" x="244" y="352">Resolve</text>
   <text class="driver" y="376"><tspan x="244">AI, started</tspan><tspan x="244" dy="19">by humans</tspan></text>
 </svg>
