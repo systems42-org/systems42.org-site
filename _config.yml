@@ -72,6 +72,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - PRODUCT.md
+  - AGENTS.md
   - LICENSE
   - vendor/
   - node_modules/

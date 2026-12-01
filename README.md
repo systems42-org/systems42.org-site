@@ -2,6 +2,10 @@
 
 Source of [systems42.org](https://systems42.org), a Jekyll site in the style of the arc42 family, served by GitHub Pages.
 
+## Writing content
+
+[`PRODUCT.md`](PRODUCT.md) governs every text on the site: who we write for, which pages speak to benefits and which explain (marketing outside `/docs/`, documentation under `/docs/`), what may be claimed, and the terms to keep. Read it before writing a page, a blog post or documentation.
+
 ## Local development
 
 Only `make` and Docker are needed. No Ruby, no gems on your machine.
