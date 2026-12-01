@@ -37,7 +37,7 @@ days:
     topics:
       - Akzeptanzkriterien für Anforderungen spezifizieren
       - Lösungsstrategie, Architektur & ADRs
-      - "Inspect & Clarify: die Spec prüfen und schärfen"
+      - "Inspect & Resolve: die Spec prüfen und schärfen"
       - "Live-Demo: Der Agent generiert Code & Tests aus Ihrer Spec"
       - "Transfer: der Spec-Workflow im eigenen Team"
 
@@ -47,7 +47,7 @@ takeaways:
   - Spec-ready Requirements mit Akzeptanzkriterien
   - Prompt-Vorlagen & Regeln für KI-gestütztes Spezifizieren
   - Nachvollziehbarkeit Anforderung › Spec › Code › Test
-  - Agentic Workflow mit Capture-, Inspect- und Clarify-Schleifen
+  - Agentic Workflow mit Capture-, Inspect- und Resolve-Schleifen
 
 prerequisites_heading: Voraussetzungen
 prerequisites: Etwas Erfahrung mit KI-Assistenten (z.B. Claude, ChatGPT). Keine Programmierkenntnisse erforderlich. Bringen Sie Ihren Rechner zum Mitmachen mit – oder verfolgen Sie einfach die Ergebnisse.

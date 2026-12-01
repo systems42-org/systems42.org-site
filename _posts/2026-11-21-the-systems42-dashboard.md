@@ -5,7 +5,7 @@ lede: A read-only view of the spec that shows what is required, why, how firm it
 author: Gernot Starke
 ---
 
-A spec only helps if people read it. In systems42 the spec is a markdown wiki: plain files, versioned in git, written by humans and AI agents in the Capture, Inspect and Clarify loops. Agents read those files without trouble. Most people do not want to open a folder of markdown files to find out why a requirement exists or who decided it.
+A spec only helps if people read it. In systems42 the spec is a markdown wiki: plain files, versioned in git, written by humans and AI agents in the Capture, Inspect and Resolve loops. Agents read those files without trouble. Most people do not want to open a folder of markdown files to find out why a requirement exists or who decided it.
 
 The systems42 dashboard is the view for those people. It turns the wiki into web pages you browse and search in the browser. A live demo runs at [dashboard.systems42.org](https://dashboard.systems42.org).
 
@@ -28,7 +28,7 @@ We made "faster than asking a colleague" testable: a reader who has never seen t
 
 **Traced in both directions.** From a requirement you reach the goal it serves, the building blocks that implement it and the decisions behind them. From a building block or decision you get back to the requirements. The dashboard shows each such link on both pages.
 
-**Open questions in plain sight.** Issues found by Inspect appear in one list, on the pages they affect and as a count on each section. This is where Clarify starts: pick an open point, discuss it, write the outcome back.
+**Open questions in plain sight.** Issues found by Inspect appear in one list, on the pages they affect and as a count on each section. This is where Resolve starts: pick an open point, discuss it, write the outcome back.
 
 **Search that forgives.** Search finds pages by ID, title, tag, alias and glossary term, tolerates typos and accepts questions typed the way you would ask them, such as `who starts the app`. For every non-exact hit it says why it matched, for example "matches 2 of 3 words".
 

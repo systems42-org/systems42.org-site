@@ -20,7 +20,7 @@ All three arrive with the same question: what is systems42, and is it worth foll
 
 systems42.org is the public website of systems42, an open-source approach to agentic engineering built on the req42 and arc42 templates. Requirements and architecture live in one spec of seventeen sections, kept as a markdown wiki that AI agents read, fill, check and implement.
 
-The public release of systems42 is planned for early 2027. Until then the site has one main job: **a visitor understands the idea** (the templates, the three loops Capture, Inspect and Clarify, and the single spec) and comes back at release.
+The public release of systems42 is planned for early 2027. Until then the site has one main job: **a visitor understands the idea** (the templates, the three loops Capture, Inspect and Resolve, and the single spec) and comes back at release.
 
 Seminar bookings and consulting requests are secondary. They follow from understanding the idea and must not compete with it.
 
@@ -47,7 +47,7 @@ Seminar bookings and consulting requests are secondary. They follow from underst
 - Site language is English. The Vienna seminar has a German page and a German flyer.
 - Client-side search with lunr.js. Light and dark themes.
 - Structured data (schema.org `Event`) for the seminars.
-- Terminology to keep: spec, seventeen sections, the loops Capture, Inspect and Clarify, 42 family, agentic engineering.
+- Terminology to keep: spec, seventeen sections, the loops Capture, Inspect and Resolve, 42 family, agentic engineering.
 
 Open, not yet decided or not yet available:
 

@@ -23,7 +23,7 @@ const out = join(root, "assets/img/og-image.png");
 // circles and arrows so the diagrams can be as large as possible.
 const CROP = "165 20 570 535";
 const loops = {};
-for (const name of ["capture", "inspect", "clarify"]) {
+for (const name of ["capture", "inspect", "resolve"]) {
   const svg = await readFile(join(root, `_includes/loops/${name}.svg`), "utf8");
   loops[name] = svg.replace(/viewBox="[^"]*"/, `viewBox="${CROP}"`);
 }

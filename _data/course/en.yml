@@ -30,7 +30,7 @@ days:
     topics:
       - Specifying acceptance criteria for requirements
       - Solution strategy, architecture & ADRs
-      - "Inspect & Clarify: reviewing and sharpening the spec"
+      - "Inspect & Resolve: reviewing and sharpening the spec"
       - "Live demo: the agent generates code & tests from your spec"
       - "Transfer: the spec workflow in your own team"
 
@@ -40,7 +40,7 @@ takeaways:
   - Spec-ready requirements with acceptance criteria
   - Prompt templates & rules for AI-supported specification
   - "Traceability: requirement › spec › code › test"
-  - An agentic workflow with Capture, Inspect and Clarify loops
+  - An agentic workflow with Capture, Inspect and Resolve loops
 
 prerequisites_heading: Prerequisites
 prerequisites: Some experience with AI assistants (e.g. Claude, ChatGPT). No programming skills required. Bring your laptop and join in – or simply follow the results.
