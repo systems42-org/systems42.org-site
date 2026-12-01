@@ -57,7 +57,7 @@
   .docs{grid-template-columns:1fr}.subnav{position:static}
   .subnav ul{display:flex;flex-wrap:wrap;gap:4px;border:0}.subnav a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:0}
   .subnav a[aria-current]{border-color:var(--req-600)}
-  .event{grid-template-columns:1fr}.event .date{min-width:0;border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px;text-align:left}
+  .event{grid-template-columns:1fr}.event .date{min-width:0;border-right:0;border-bottom:1px solid var(--line);padding:0 12px 12px 0;text-align:left}
   .people{grid-template-columns:1fr}
 }
 
