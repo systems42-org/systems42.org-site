@@ -56,7 +56,7 @@ defaults:
         path: /assets/img/og-image.png?v=4
         width: 1200
         height: 630
-        alt: "systems42: three loops keep the spec alive (Capture, Inspect, Clarify). Agentic engineering with req42 and arc42."
+        alt: "systems42: three loops keep the spec alive (Capture, Inspect, Resolve). Agentic engineering with req42 and arc42."
   - scope:
       path: ""
       type: flyers

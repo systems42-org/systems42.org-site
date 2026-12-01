@@ -9,7 +9,7 @@ toc:
   - {title: Agentic loops, id: agentic-loops}
   - {title: Technology, id: technology}
 seo_title: "Agentic Engineering: the Spec, the Loops, the Templates"
-description: "Why one spec is the source of truth for agentic engineering, and how the Capture, Inspect and Clarify loops keep requirements and architecture honest."
+description: "Why one spec is the source of truth for agentic engineering, and how the Capture, Inspect and Resolve loops keep requirements and architecture honest."
 ---
 
 ## Why systems42? {#why-systems42}
@@ -45,7 +45,7 @@ Humans provide raw input and trigger the AI to fill the spec.
 <ol class="steps">
 <li><strong>Markdownify</strong>The input is transformed into clean, uniform markdown so further processing by AI is easier.</li>
 <li><strong>Cross-check and link</strong>If the input can be assigned to one or more spec sections, those sections are filled and cross-linked.</li>
-<li><strong>Ask questions</strong>If not, the AI creates questions or issues to be answered by a human, see Clarify.</li>
+<li><strong>Ask questions</strong>If not, the AI creates questions or issues to be answered by a human, see Resolve.</li>
 </ol>
 
 ### Inspect
@@ -57,14 +57,14 @@ Inspections can be time-triggered, for example after a capture or at defined int
 <ol class="steps">
 <li><strong>Detect issues</strong>The content of the spec is checked against predefined rules, guardrails and constraints.</li>
 <li><strong>Flag gaps</strong>Missing, inconsistent or outdated parts are marked.</li>
-<li><strong>Update backlog</strong>Every finding is added to the list of issues to be clarified by humans.</li>
+<li><strong>Update backlog</strong>Every finding is added to the list of issues to be resolved by humans.</li>
 </ol>
 
-### Clarify
+### Resolve
 
-<div class="idea-loop">{% include loop-figure.html name="clarify" %}</div>
+<div class="idea-loop">{% include loop-figure.html name="resolve" %}</div>
 
-Clarify is triggered by humans who want to improve the existing spec by resolving issues or providing new rules and guardrails.
+Resolve is triggered by humans who want to improve the existing spec by deciding open issues or providing new rules and guardrails.
 
 <ol class="steps">
 <li><strong>Pick topic</strong>The AI presents the spec and the list of open issues as a <a href="https://dashboard.systems42.org">dashboard</a>. Humans pick one.</li>
@@ -76,7 +76,7 @@ Clarify is triggered by humans who want to improve the existing spec by resolvin
 
 systems42 keeps the spec as a markdown wiki in the style Andrej Karpathy described: plain files, versioned, readable by humans and machines alike, with harnesses that run the loops.
 
-People read the wiki through the **systems42 dashboard**: a read-only web view that searches the spec, traces requirements to architecture and decisions, shows source and status on every page, and lists the open issues that Clarify starts from. It never writes to the wiki. Try the live demo at [dashboard.systems42.org](https://dashboard.systems42.org).
+People read the wiki through the **systems42 dashboard**: a read-only web view that searches the spec, traces requirements to architecture and decisions, shows source and status on every page, and lists the open issues that Resolve starts from. It never writes to the wiki. Try the live demo at [dashboard.systems42.org](https://dashboard.systems42.org).
 
 <figure class="screenshot">
 <a href="https://dashboard.systems42.org/demo/"><img class="shot-light" src="{{ '/assets/img/blog/dashboard-home.webp' | relative_url }}" width="1440" height="900" loading="lazy" alt="Home page of the systems42 dashboard: the vision sentence, a requirements card with 61 pages and 5 open issues, latest changes and open issues in the middle, and an architecture card."><img class="shot-dark" src="{{ '/assets/img/blog/dashboard-home-dark.webp' | relative_url }}" width="1440" height="900" loading="lazy" alt="Home page of the systems42 dashboard in dark mode: the vision sentence, a requirements card with 61 pages and 5 open issues, latest changes and open issues in the middle, and an architecture card."></a>

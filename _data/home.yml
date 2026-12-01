@@ -40,8 +40,8 @@ loops:
         - {name: Detect issues, text: "The spec is checked against rules, guardrails and constraints."}
         - {name: Flag gaps, text: "Missing, inconsistent or outdated parts are marked."}
         - {name: Update backlog, text: Every finding goes onto the list of open issues.}
-    - name: Clarify
-      figure: clarify
+    - name: Resolve
+      figure: resolve
       driver: Humans and AI together
       driver_class: h-both
       steps:
