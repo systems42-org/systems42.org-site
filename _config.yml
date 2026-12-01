@@ -73,6 +73,7 @@ exclude:
   - README.md
   - PRODUCT.md
   - AGENTS.md
+  - CLAUDE.md
   - LICENSE
   - vendor/
   - node_modules/
