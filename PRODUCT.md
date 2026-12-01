@@ -30,11 +30,11 @@ The public release of systems42 is planned for early 2027. Until then the site h
 
 Seminar bookings and consulting requests are secondary. They follow from understanding the idea and must not compete with it.
 
-## Blog and Documentation
+## Marketing and Documentation
 
 The site speaks in two registers (team meeting Munich, 2026-11-30):
 
-- **Blog, home page and idea page: the benefits.** Blog posts (`_posts/`, also shared on LinkedIn), the home page (`_data/home.yml`) and `/idea/` show what systems42 does for the reader, in marketing language: short, concrete, from the reader's point of view. They spark interest and lead to the documentation.
+- **Everything outside `/docs/`: the benefits.** The home page, `/idea/`, the blog (`_posts/`, also shared on LinkedIn) and all other pages show what systems42 does for the reader, in marketing language: short, concrete, from the reader's point of view. They spark interest and lead to the documentation. Exception: imprint and privacy stay legal text.
 - **Documentation: how to use it.** The documentation lives under `/docs/` and explains how systems42 works and how to use it: factual, step by step. `/get-started/` moves there step by step, with a redirect from its old URL, and becomes the user's guide at release.
 
 Worked examples belong to the documentation. A blog post may tell the story of an example and what it achieved, then link to the documentation; the instructions live only there.
