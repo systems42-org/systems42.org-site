@@ -24,8 +24,9 @@ The templates of req42 (for requirements) and arc42 (for architecture) capture t
 
 Together they form the spec from which source code can be developed. systems42 treats this spec as the single source of truth: not a document written after the fact, but the contract every agent reads before it generates, tests or changes anything.
 
-<div class="callout req"><strong>req42 · requirements</strong><p>Vision and goals, functional requirements, supporting models, roadmap, team and resources.</p></div>
-<div class="callout arc"><strong>arc42 · architecture</strong><p>Solution strategy, building blocks, runtime, deployment, crosscutting concepts, decisions.</p></div>
+<div class="callout req"><strong>req42 · requirements</strong><p>Vision and goals, functional requirements, supporting models, resources and staff, roadmap.</p></div>
+<div class="callout arc"><strong>arc42 · architecture</strong><p>Solution strategy, building blocks, deployment, runtime, crosscutting concepts.</p></div>
+<div class="callout fuse"><strong>common to both</strong><p>Quality requirements, constraints, scope and context, stakeholders, domain terms, risks and assumptions, decisions.</p></div>
 
 ## Plan, implement, reengineer {#plan-implement-reengineer}
 

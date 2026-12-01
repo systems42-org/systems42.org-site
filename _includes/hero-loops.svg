@@ -8,7 +8,7 @@
   Styles: _sass/_home.scss (.hero-loops).
 {% endcomment %}
 <svg class="hero-loops" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 460" role="img" aria-labelledby="t-hero-loops">
-  <title id="t-hero-loops">Three loops run through one spec of eighteen sections: Capture (AI, started by a human), Clarify (humans and AI together) and Resolve (AI, started by humans).</title>
+  <title id="t-hero-loops">Three loops run through one spec of seventeen sections: Capture (AI, started by a human), Clarify (humans and AI together) and Resolve (AI, started by humans).</title>
   <defs>
     <marker id="hl-arrow" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 16 16"><path class="head" d="M3 2 L12 8 L3 14"/></marker>
   </defs>

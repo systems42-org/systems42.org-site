@@ -1,7 +1,7 @@
 # All texts of the home page. Edit here, not in _layouts/home.html.
 hero:
   headline: Where AI meets engineering discipline.
-  sub: Requirements and architecture in one spec of eighteen sections, kept as a markdown wiki that AI agents read, fill, check and implement. By the makers of req42 and arc42.
+  sub: Requirements and architecture in one spec of seventeen sections, kept as a markdown wiki that AI agents read, fill, check and implement. By the makers of req42 and arc42.
   primary: {label: The idea, url: /idea/}
   secondary: {label: Try the dashboard demo, url: "https://dashboard.systems42.org"}
   meta_prefix: "Open source ·"
@@ -50,9 +50,9 @@ loops:
         - {name: Write back, text: The AI writes the outcome into the spec or the rules.}
 
 spec:
-  headline: One spec. Eighteen sections.
-  lede: Six sections from req42 for requirements, six from arc42 for architecture, and six common to both. Together they are the single source of truth from which code is generated and tested.
-  text: Both templates have been used for more than 20 years, in many countries and domains. systems42 does not replace them. It makes them executable.
+  headline: One spec. Seventeen sections.
+  lede: Five sections from req42 for requirements, five from arc42 for architecture, and seven common to both. Together they are the single source of truth from which code is generated and tested.
+  text: Both templates have been used for more than 20 years in many domains. systems42 combines them to better support agentic development.
   more: {label: Why one spec is the source of truth, url: "/idea/#the-spec"}
 
 status:

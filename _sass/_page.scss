@@ -25,6 +25,7 @@
 .callout{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:1.2em;background:var(--surface);max-width:68ch}
 .callout.req{background:var(--req-100);border-color:color-mix(in srgb,var(--req-400) 45%,transparent)}
 .callout.arc{background:var(--arc-100);border-color:color-mix(in srgb,var(--arc-400) 45%,transparent)}
+.callout.fuse{background:var(--fuse-100);border-color:color-mix(in srgb,var(--fuse-400) 45%,transparent)}
 .callout strong{display:block;margin-bottom:4px}
 .callout p{margin:0}
 .steps{counter-reset:s;list-style:none;padding:0;margin-top:1em;max-width:68ch}

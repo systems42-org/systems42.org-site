@@ -68,10 +68,10 @@ layout: default
     </div>
     <div class="spec-groups">
       {% for g in site.data.sections.groups %}
-      <div class="spec-group{% if g.owner == 'common' %} common{% endif %}">
+      <div class="spec-group g-{{ g.owner }}{% if g.owner == 'common' %} common{% endif %}">
         <h3><span class="dot dot-{% if g.owner == 'common' %}s42{% else %}{{ g.owner }}{% endif %}"></span>{{ g.name }}</h3>
         <div class="cells">
-          {% for s in g.sections %}<div class="cell c-{% if g.owner == 'common' %}fuse{% else %}{{ g.owner }}{% endif %}"><b>{{ s.id }}</b>{{ s.title }}</div>{% endfor %}
+          {% for s in g.sections %}<div class="cell c-{% if g.owner == 'common' %}fuse{% else %}{{ g.owner }}{% endif %}" style="grid-area:{{ s.id | downcase }}"><b>{{ s.id }}</b>{{ s.title }}</div>{% endfor %}
         </div>
       </div>
       {% endfor %}
