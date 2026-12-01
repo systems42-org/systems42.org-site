@@ -37,7 +37,7 @@ If you plan to use AI-assisted approaches, we can offer you experienced support.
   <div>
     <h2>Improve your business processes with systems42</h2>
     <p>As a business analyst or product owner you want to improve your business processes or your organizational structure. Let us demonstrate the systematic approach of systems42 to business improvement.</p>
-    <p>Together with you we create a clear vision and measurable business goals, derive business process specifications and quality requirements, and suggest how to streamline your organizational structure to implement the improvements.</p>
+    <p>Together with you we create a clear vision and measurable business goals, derive business process specifications and quality requirements, and show which roles, responsibilities and hand-offs in your organization need to change to implement the improvements.</p>
     <p>Setting up such an improvement initiative usually takes only a couple of days. Let us help you with that.</p>
   </div>
 </div>
