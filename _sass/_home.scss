@@ -55,13 +55,13 @@ section.band+section.band{border-top:1px solid var(--line)}
 .spec-group{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px}
 .spec-group h3{font-family:var(--body);font-weight:800;font-size:1rem;display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .spec-group.common{grid-column:1/-1}
-// req42 and arc42 mirror each other: a wide drawer on top, the tall drawer (R3, A2) on the inner column.
+// req42 and arc42 mirror each other: a wide drawer on top, the tall drawer (R2, A2) on the inner column.
 .cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(62px,auto);gap:8px}
-.g-req .cells{grid-template-areas:"r1 r1" "r4 r3" "r2 r3" "r6 r3"}
+.g-req .cells{grid-template-areas:"r1 r1" "r3 r2" "r4 r2" "r5 r2"}
 .g-arc .cells{grid-template-areas:"a1 a1" "a2 a3" "a2 a4" "a2 a5"}
 // Common's four columns line up with the two cabinets above. The middle track spans the gap between
-// the cabinets plus their padding and borders, so C7 Decisions sits centred under both.
-.common .cells{grid-template-columns:minmax(0,1fr) minmax(0,1fr) calc(18px + 2*17px - 2*8px) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c1 c2 . c3 c4" "c5 c7 c7 c7 c6"}
+// the cabinets plus their padding and borders, so C6 Decisions sits centred under both.
+.common .cells{grid-template-columns:minmax(0,1fr) minmax(0,1fr) calc(18px + 2*17px - 2*8px) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c1 c2 . c3 c4" "c5 c6 c6 c6 c7"}
 .cell{border-radius:6px;padding:10px 10px 12px;font-size:.86rem;line-height:1.25;min-height:62px;border:1px solid transparent}
 .cell b{display:block;font-family:var(--mono);font-size:.74rem;font-weight:600;margin-bottom:4px}
 .c-req{background:var(--req-100);color:var(--req-700);border-color:color-mix(in srgb,var(--req-400) 45%,transparent)}
@@ -79,6 +79,6 @@ section.band+section.band{border-top:1px solid var(--line)}
   .hero .wrap{grid-template-columns:1fr}.hero .figure{justify-self:center;width:min(100%,440px)}
   .two,.spec-groups{grid-template-columns:1fr}.spec-group.common{grid-column:auto}
   .loops{grid-template-columns:1fr}
-  .common .cells{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"c1 c2" "c3 c4" "c5 c6" "c7 c7"}
+  .common .cells{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"c1 c2" "c3 c4" "c5 c7" "c6 c6"}
   .status .wrap{grid-template-columns:1fr}
 }
