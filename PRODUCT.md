@@ -68,7 +68,6 @@ Marketing language does not suspend "Claim only what exists": benefits yes, inve
 
 Open, not yet decided or not yet available:
 
-- The privacy page says "Details to follow".
 - `/publications/` and `/examples/` have no real content yet. Examples will be published once results are solid.
 - `/get-started/` will become the user's guide under `/docs/` at release.
 

@@ -6,6 +6,21 @@
   var INDEX_URL = script ? script.getAttribute('data-search-index') : '/search.json';
   var SEARCH_PAGE = script ? script.getAttribute('data-search-page') : '/search/';
 
+  /* ---------- phone number ----------
+     The imprint spells the number out in words, so scrapers that read only the
+     HTML find no digits. Here the words become a normal, clickable number. */
+  var WORDS = { plus: '+', zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9' };
+  doc.querySelectorAll('[data-tel]').forEach(function (el) {
+    var groups = el.textContent.split('·').map(function (g) {
+      return g.trim().split(/\s+/).map(function (w) { return WORDS[w] || ''; }).join('');
+    });
+    var a = doc.createElement('a');
+    a.href = 'tel:' + groups.join('');
+    a.textContent = groups.join(' ');
+    el.textContent = '';
+    el.appendChild(a);
+  });
+
   /* ---------- popovers (42 family, more menu) ---------- */
   var popButtons = Array.prototype.slice.call(doc.querySelectorAll('[data-pop]'));
   function closePops(except) {

@@ -25,7 +25,7 @@ Germany
 ## Contact (Kontakt)
 
 Email: [info@systems42.org](mailto:info@systems42.org)<br>
-Phone: +49 177 728 2570
+Phone: <span class="tel" data-tel>plus four nine · one seven seven · seven two eight · two five seven zero</span>
 
 ## Responsible for content (Verantwortlich nach § 18 Abs. 2 MStV)
 
