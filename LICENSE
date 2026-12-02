@@ -1,0 +1,22 @@
+Copyright (c) 2026 systems42 contributors
+
+This repository holds the systems42.org website. It is licensed in two parts.
+
+Code, under the MIT License (LICENSE-MIT):
+- _layouts/, _includes/, _sass/, assets/css/, assets/js/site.js
+- scripts/, docker/, .github/
+- _config.yml, search.json, Makefile, Gemfile, Gemfile.lock, package.json,
+  package-lock.json
+
+Text and images, under the Creative Commons Attribution-ShareAlike 4.0
+International License (LICENSE-CC-BY-SA-4.0,
+https://creativecommons.org/licenses/by-sa/4.0/): _pages/, _posts/, _drafts/,
+_flyers/, _data/, assets/img/ (apart from the exception below), and the
+Markdown files at the top level.
+
+Not covered by these licences:
+- assets/img/people/: portraits of the people shown. Ask them before reuse.
+- assets/fonts/: Atkinson Hyperlegible Next (Braille Institute) and Libre
+  Caslon Text, each under the SIL Open Font License 1.1.
+- assets/js/lunr.min.js: lunr 2.3.9 by Oliver Nightingale, MIT License (see
+  the notice in the file).
