@@ -22,7 +22,7 @@ We made "faster than asking a colleague" testable: a reader who has never seen t
 
 ## Central ideas behind it
 
-**Read only.** The dashboard never writes a file into the wiki's repository. Corrections, new requirements and status changes happen in the wiki, through the loops. Thus, one record is keept, written in one place, and viewers cannot damage it.
+**Read only.** The dashboard never writes a file into the wiki's repository. Corrections, new requirements and status changes happen in the wiki, through the loops. Thus, one record is kept, written in one place, and viewers cannot damage it.
 
 **Traced in both directions.** From a requirement you reach the goal it serves, the building blocks that implement it and the decisions behind them. From a building block or decision you get back to the requirements. The dashboard shows each such link on both pages.
 
@@ -34,9 +34,9 @@ This is where the _Resolve loop_ starts: pick an issue, discuss it, write the an
 
 ## One dashboard for every wiki
 
-The dashboard is started in any systems42 wiki with a 'make' command or launcher script(`dashboard.sh`), in Docker or as a separate app. 
+The dashboard is started in any systems42 wiki with a 'make' command or launcher script (`dashboard.sh`), in Docker or as a separate app. 
 
-The dashboard allowes tailoring which parts of systems42 wikis are displayed.
+The dashboard allows tailoring which parts of systems42 wikis are displayed.
 
 
 ## Built for workshops
