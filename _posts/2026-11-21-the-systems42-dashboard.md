@@ -20,30 +20,38 @@ For everyone who works on a system and has a question about its requirements or 
 
 We made "faster than asking a colleague" testable: a reader who has never seen the wiki answers 8 of 10 prepared questions correctly, within 60 seconds each. We have not measured a baseline yet.
 
-## Five ideas behind it
+## Central ideas behind it
 
-**Read only.** The dashboard never writes a file into the wiki's repository. Corrections, new requirements and status changes happen in the wiki, through the loops. That keeps one record, written in one place, and a viewer that cannot damage it.
-
-**Source and status on every statement.** Each page shows whether it is a draft or accepted, and which raw sources it came from. Nobody should act on a draft believing it is agreed.
+**Read only.** The dashboard never writes a file into the wiki's repository. Corrections, new requirements and status changes happen in the wiki, through the loops. Thus, one record is keept, written in one place, and viewers cannot damage it.
 
 **Traced in both directions.** From a requirement you reach the goal it serves, the building blocks that implement it and the decisions behind them. From a building block or decision you get back to the requirements. The dashboard shows each such link on both pages.
 
-**Open questions in plain sight.** Issues found by Inspect appear in one list, on the pages they affect and as a count on each section. This is where Resolve starts: pick an open point, discuss it, write the outcome back.
+**Open questions in plain sight.** Issues found by the _loops_ appear in one list, on the pages they affect and as a count on each section. 
+This is where the _Resolve loop_ starts: pick an issue, discuss it, write the answers or results back.
 
-**Search that forgives.** Search finds pages by ID, title, tag, alias and glossary term, tolerates typos and accepts questions typed the way you would ask them, such as `who starts the app`. For every non-exact hit it says why it matched, for example "matches 2 of 3 words".
+**Search that forgives.** Search finds content by title, tag, alias and glossary term, tolerates typos and accepts questions typed the way you would ask them, such as `who starts the app`.
+
 
 ## One dashboard for every wiki
 
-The dashboard is a product with numbered releases. A wiki pins a release in `_system/wiki.yaml`, sets its name and brand there, and starts it with one launcher script, `dashboard.sh`, in Docker. No wiki keeps its own copy of the code, so a fix reaches every wiki with the next release.
+The dashboard is started in any systems42 wiki with a 'make' command or launcher script(`dashboard.sh`), in Docker or as a separate app. 
 
-The dashboard shows the metamodel of systems42, it does not define it. Which parts of req42 and arc42 a project uses is decided in the wiki. The dashboard follows that tailoring.
+The dashboard allowes tailoring which parts of systems42 wikis are displayed.
+
 
 ## Built for workshops
 
-Start the dashboard on the facilitator's laptop. Participants scan a QR code and open the same wiki on their phones, with nothing to install. The first browser to connect controls a temporary view, for example to hide sections that do not matter for today's session. The view leaves no trace in the project.
+Start the dashboard on the facilitator's laptop. 
+Participants scan a QR code and open the same wiki on their phones, with nothing to install. 
+The first browser to connect controls a temporary view, for example to hide sections that do not matter for today's session. 
+The view leaves no trace in the project.
 
-## Eating our own cooking
 
-The dashboard's requirements are themselves a systems42 wiki: stakeholders, goals, functional requirements, constraints and decisions, captured from raw notes and grilling sessions. The dashboard shows them. Every feature started as a page in that wiki.
+## Drinking our own champagne
 
-The dashboard is a proof of concept. It has no login, so run live sessions only on a network you trust. For public reading, the static export on [dashboard.systems42.org](https://dashboard.systems42.org) shows the same pages without a running server.
+The dashboard's requirements are themselves a systems42 wiki: stakeholders, goals, functional requirements, constraints and decisions, captured from raw notes and grilling sessions. 
+The dashboard shows them. Every feature started as a page in that wiki.
+
+
+The dashboard is a proof of concept. It has no login, so run live sessions only on a network you trust. 
+For public reading, the static export on [dashboard.systems42.org](https://dashboard.systems42.org) shows the same pages without a running server.
