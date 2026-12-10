@@ -2,6 +2,7 @@
 # The ids double as CSS grid areas (r1, a2, c6, ...); the layout lives in _sass/_home.scss.
 groups:
   - name: req42
+    subtitle: Requirements
     owner: req
     sections:
       - {id: R1, title: Vision & Goals}
@@ -10,6 +11,7 @@ groups:
       - {id: R4, title: Resources & Team(s)}
       - {id: R5, title: Roadmap}
   - name: arc42
+    subtitle: Architecture
     owner: arc
     sections:
       - {id: A1, title: Solution Strategy}
@@ -17,7 +19,8 @@ groups:
       - {id: A3, title: Deployment View}
       - {id: A4, title: Runtime View}
       - {id: A5, title: Crosscutting Concepts}
-  - name: Common
+  - name: commons
+    subtitle: Shared by req42 and arc42
     owner: common
     sections:
       - {id: C1, title: Scope & Context}
