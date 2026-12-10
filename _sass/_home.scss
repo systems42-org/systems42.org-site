@@ -55,9 +55,11 @@ section.band+section.band{border-top:1px solid var(--line)}
 .spec-group{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px}
 .spec-group h3{font-family:var(--body);font-weight:800;font-size:1rem;display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .spec-group.common{grid-column:1/-1}
-// req42 and arc42 mirror each other: a wide drawer on top, the tall drawer (R2, A2) on the inner column.
+.spec-group h3 small{font-weight:400;font-size:.9rem;color:var(--muted)}
+// The layout follows docs/sections/generate.py in the meta repository, the source of truth.
+// req42 and arc42 have the same arrangement: a wide drawer on top, the tall drawer (R2, A2) on the left.
 .cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(62px,auto);gap:8px}
-.g-req .cells{grid-template-areas:"r1 r1" "r3 r2" "r4 r2" "r5 r2"}
+.g-req .cells{grid-template-areas:"r1 r1" "r2 r3" "r2 r4" "r2 r5"}
 .g-arc .cells{grid-template-areas:"a1 a1" "a2 a3" "a2 a4" "a2 a5"}
 // Common's four columns line up with the two cabinets above. The middle track spans the gap between
 // the cabinets plus their padding and borders, so C6 Decisions sits centred under both.
