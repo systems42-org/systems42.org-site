@@ -1,7 +1,8 @@
 {% comment %}
   Hero figure of the home page: the three loops, each leaving and re-entering the one spec.
   The ring is drawn in the top position around the centre (244 200) and placed rotated by
-  300 (Capture, upper left), 180 (Inspect, bottom) and 60 degrees (Resolve, upper right).
+  300 (Capture, upper left), 60 (Inspect, upper right) and 180 degrees (Resolve, bottom),
+  so the loops read clockwise in their natural order.
   Five dots orbit the rings; .o2 marks the second dot on a ring, .blue the two blue ones.
   Loop names and drivers repeat _data/home.yml (loops.items); keep them in step.
   The spec tile repeats the section grid: 6 req42, 6 arc42, 6 common.
@@ -14,8 +15,8 @@
   </defs>
 
   <g class="l1" transform="rotate(300 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
-  <g class="l2" transform="rotate(180 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g></g>
-  <g class="l3" transform="rotate(60 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
+  <g class="l2" transform="rotate(60 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g></g>
+  <g class="l3" transform="rotate(180 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
 
   <rect class="tile" x="190" y="160" width="108" height="80" rx="9"/>
   <text class="tile-label" x="244" y="179">One spec</text>
@@ -27,8 +28,8 @@
 
   <text class="name" x="116" y="120">Capture</text>
   <text class="driver" y="144"><tspan x="116">AI, started</tspan><tspan x="116" dy="19">by a human</tspan></text>
-  <text class="name" x="372" y="120">Resolve</text>
-  <text class="driver" y="144"><tspan x="372">Humans and AI</tspan><tspan x="372" dy="19">together</tspan></text>
-  <text class="name" x="244" y="352">Inspect</text>
-  <text class="driver" y="376"><tspan x="244">AI, scheduled</tspan><tspan x="244" dy="19">or on demand</tspan></text>
+  <text class="name" x="372" y="120">Inspect</text>
+  <text class="driver" y="144"><tspan x="372">AI, scheduled</tspan><tspan x="372" dy="19">or on demand</tspan></text>
+  <text class="name" x="244" y="352">Resolve</text>
+  <text class="driver" y="376"><tspan x="244">Humans and AI</tspan><tspan x="244" dy="19">together</tspan></text>
 </svg>
