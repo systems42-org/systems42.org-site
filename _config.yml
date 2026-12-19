@@ -76,7 +76,7 @@ exclude:
   - CLAUDE.md
   - LICENSE
   - LICENSE-MIT
-  - LICENSE-CC-BY-SA-4.0
+  - LICENSE-CC-BY-4.0
   - vendor/
   - node_modules/
   - package.json
