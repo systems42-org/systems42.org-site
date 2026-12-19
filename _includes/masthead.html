@@ -6,7 +6,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       {% for item in site.data.nav.primary %}
-        <a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.nav == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% if item.url %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.nav == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% else %}<span title="Coming soon">{{ item.title }}</span>{% endif %}
       {% endfor %}
     </nav>
     <div class="mast-right">

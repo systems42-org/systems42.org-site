@@ -34,8 +34,8 @@ Seminar bookings and consulting requests are secondary. They follow from underst
 
 The site speaks in two registers (team meeting Munich, 2026-11-30):
 
-- **Everything outside `/docs/`: the benefits.** The home page, `/idea/`, the blog (`_posts/`, also shared on LinkedIn) and all other pages show what systems42 does for the reader, in marketing language: short, concrete, from the reader's point of view. They spark interest and lead to the documentation. Exception: imprint and privacy stay legal text.
-- **Documentation: how to use it.** The documentation lives under `/docs/` and explains how systems42 works and how to use it: factual, step by step. `/get-started/` moves there step by step, with a redirect from its old URL, and becomes the user's guide at release.
+- **This site, systems42.org: the benefits.** The home page, `/idea/`, the blog (`_posts/`, also shared on LinkedIn) and all other pages show what systems42 does for the reader, in marketing language: short, concrete, from the reader's point of view. They spark interest and lead to the documentation. Exception: imprint, privacy and license stay legal text, in plain words where possible.
+- **Documentation: how to use it.** The documentation gets its own subdomain, docs.systems42.org (planned, decided 2026-12-19; it was to live under `/docs/` before), and explains how systems42 works and how to use it: factual, step by step. `/get-started/` moves there step by step, with a redirect from its old URL, and becomes the user's guide at release. Until the subdomain is live, "Docs" in the top navigation has no link.
 
 Worked examples belong to the documentation. A blog post may tell the story of an example and what it achieved, then link to the documentation; the instructions live only there.
 
@@ -69,7 +69,7 @@ Marketing language does not suspend "Claim only what exists": benefits yes, inve
 Open, not yet decided or not yet available:
 
 - `/publications/` and `/examples/` have no real content yet. Examples will be published once results are solid.
-- `/get-started/` will become the user's guide under `/docs/` at release.
+- `/get-started/` will become the user's guide on docs.systems42.org at release. The subdomain is not live yet.
 
 ## Brand Commitments
 

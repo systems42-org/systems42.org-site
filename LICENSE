@@ -8,9 +8,9 @@ Code, under the MIT License (LICENSE-MIT):
 - _config.yml, search.json, Makefile, Gemfile, Gemfile.lock, package.json,
   package-lock.json
 
-Text and images, under the Creative Commons Attribution-ShareAlike 4.0
-International License (LICENSE-CC-BY-SA-4.0,
-https://creativecommons.org/licenses/by-sa/4.0/): _pages/, _posts/, _drafts/,
+Text and images, under the Creative Commons Attribution 4.0
+International License (LICENSE-CC-BY-4.0,
+https://creativecommons.org/licenses/by/4.0/): _pages/, _posts/, _drafts/,
 _flyers/, _data/, assets/img/ (apart from the exception below), and the
 Markdown files at the top level.
 

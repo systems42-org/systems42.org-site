@@ -7,7 +7,7 @@
     <div>
       <h4>Pages</h4>
       <ul>
-        {% for item in site.data.nav.primary %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+        {% for item in site.data.nav.primary %}{% if item.url %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endif %}{% endfor %}
         {% for item in site.data.nav.more %}<li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
       </ul>
     </div>
@@ -24,9 +24,10 @@
       <ul>
         <li><a href="{{ '/imprint/' | relative_url }}">Imprint</a></li>
         <li><a href="{{ '/privacy/' | relative_url }}">Privacy</a></li>
+        <li><a href="{{ '/license/' | relative_url }}">License</a></li>
         <li><a href="https://github.com/systems42-org/systems42.org-site">Source on GitHub</a></li>
       </ul>
     </div>
   </div>
-  <div class="wrap"><div class="copy">© {{ site.time | date: "%Y" }} Peter Hruschka, Peter Gerstbach, Gernot Starke. Content CC BY-SA 4.0 unless stated otherwise.</div></div>
+  <div class="wrap"><div class="copy">© {{ site.time | date: "%Y" }} Peter Hruschka, Peter Gerstbach, Gernot Starke. Content CC BY 4.0 unless stated otherwise.</div></div>
 </footer>

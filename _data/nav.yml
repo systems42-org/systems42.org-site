@@ -1,16 +1,16 @@
 # Top navigation. "primary" sits in the masthead, "more" in the hamburger menu
 # (on small screens the hamburger shows both). url must match the page permalink.
+# An entry without url shows as plain text in the menus and is left out of the footer.
 primary:
   - title: Idea
     url: /idea/
+  - title: Docs # no url yet: the documentation gets its own subdomain
   - title: Training
     url: /training/
   - title: Consulting
     url: /consulting/
   - title: Blog
     url: /blog/
-  - title: About
-    url: /about/
 more:
   - title: Get started
     url: /get-started/
@@ -21,3 +21,6 @@ more:
   - title: Examples
     url: /examples/
     note: Projects run through the cycle
+  - title: About
+    url: /about/
+    note: The people behind systems42
