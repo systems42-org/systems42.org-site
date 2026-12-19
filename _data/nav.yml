@@ -1,10 +1,12 @@
 # Top navigation. "primary" sits in the masthead, "more" in the hamburger menu
-# (on small screens the hamburger shows both). url must match the page permalink.
+# (on small screens the hamburger shows both). url must match the page permalink;
+# a full address (https://...) leads to another site.
 # An entry without url shows as plain text in the menus and is left out of the footer.
 primary:
   - title: Idea
     url: /idea/
-  - title: Docs # no url yet: the documentation gets its own subdomain
+  - title: Docs # a site of its own, repository docs.systems42.org
+    url: https://docs.systems42.org/
   - title: Training
     url: /training/
   - title: Consulting
