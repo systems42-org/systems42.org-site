@@ -65,6 +65,11 @@ Inspections can be time-triggered, for example after a capture or at defined int
 <li><strong>Update backlog</strong>Every finding is added to the list of issues to be resolved by humans.</li>
 </ol>
 
+<figure class="film">
+<iframe src="{{ '/assets/film/inspect-loop.html' | relative_url }}" title="Animation, 30 seconds: the Inspect loop checks the spec against its rules after a Capture, flags a contradiction and a gap as open issues, fixes a broken link itself and leaves the spec content as it is" loading="lazy"></iframe>
+<figcaption>The Inspect loop in 30 seconds. The transcript is below the player.</figcaption>
+</figure>
+
 ### Resolve
 
 <div class="idea-loop">{% include loop-figure.html name="resolve" %}</div>
