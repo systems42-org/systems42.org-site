@@ -2,10 +2,10 @@
 hero:
   headline: Where AI meets engineering discipline.
   sub: Requirements and architecture in one spec of seventeen sections, kept as a markdown wiki that AI agents read, fill, check and implement. By the makers of req42 and arc42.
-  primary: {label: The idea, url: /idea/}
-  secondary: {label: Try the dashboard demo, url: "https://dashboard.systems42.org"}
+  primary: {label: Try the dashboard demo, url: "https://dashboard.systems42.org"}
+  secondary: {label: Try the Starter Kit on GitHub, url: "https://github.com/systems42-org/systems42/releases/latest"}
   meta_prefix: "Open source ·"
-  meta_highlight: public release planned early 2027
+  meta_highlight: Starter Kit available
 
 templates:
   headline: Proven templates. AI-powered execution.
@@ -56,10 +56,11 @@ spec:
   more: {label: Why one spec is the source of truth, url: "/idea/#the-spec"}
 
 status:
-  headline: Stay tuned.
-  highlight: Public release early 2027.
-  text: We are testing the approach with many examples. As soon as we have solid results we will publish systems42 so that you can start directly with your own projects.
+  headline: See systems42
+  highlight: in action.
+  text: Browse a live specification wiki to see how systems42 brings requirements and architecture together.
   demo: {label: Try the dashboard demo, url: "https://dashboard.systems42.org"}
+  starter_kit: {label: Get the Starter Kit on GitHub, url: "https://github.com/systems42-org/systems42/releases/latest"}
   event: seminar-2027-01
 
 family:

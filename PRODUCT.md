@@ -18,15 +18,15 @@ Starting points we expect, drawn from the stakeholders in the meta and dashboard
 - **arc42 and req42 practitioners.** Business analysts, requirements engineers, product owners and architects who already know the templates and want to see how they work with AI agents.
 - **Decision makers.** IT management, CTOs and engineering managers who decide how their organisation adopts AI in development.
 
-The order is not a ranking. All arrive with the same question: what is systems42, and is it worth following until it is released?
+The order is not a ranking. All arrive with the same question: what is systems42, and can it help with my project?
 
-What we want to learn before the release: which of these groups actually show interest (seminar registrations, reactions to blog and LinkedIn posts, mail to info@systems42.org) and what they already know. Update this section as we learn.
+What we want to learn: which of these groups actually show interest (seminar registrations, reactions to blog and LinkedIn posts, mail to info@systems42.org) and what they already know. Update this section as we learn.
 
 ## Product Purpose
 
 systems42.org is the public website of systems42, an open-source approach to agentic engineering built on the req42 and arc42 templates. Requirements and architecture live in one spec of seventeen sections, kept as a markdown wiki that AI agents read, fill, check and implement.
 
-The public release of systems42 is planned for early 2027. Until then the site has one main job: **a visitor understands the idea** (the templates, the three loops Capture, Inspect and Resolve, and the single spec) and comes back at release.
+The systems42 Starter Kit is publicly available on GitHub. The site helps visitors understand the idea (the templates, the three loops Capture, Inspect and Resolve, and the single spec) and try it in their own projects.
 
 Seminar bookings and consulting requests are secondary. They follow from understanding the idea and must not compete with it.
 
@@ -35,7 +35,7 @@ Seminar bookings and consulting requests are secondary. They follow from underst
 The site speaks in two registers (team meeting Munich, 2026-11-30):
 
 - **This site, systems42.org: the benefits.** The home page, `/idea/`, the blog (`_posts/`, also shared on LinkedIn) and all other pages show what systems42 does for the reader, in marketing language: short, concrete, from the reader's point of view. They spark interest and lead to the documentation. Exception: imprint, privacy and license stay legal text, in plain words where possible.
-- **Documentation: how to use it.** The documentation has its own subdomain, docs.systems42.org (live since 2026-12-19, so far a placeholder page), and explains how systems42 works and how to use it: factual, step by step. `/get-started/` moves there step by step, with a redirect from its old URL, and becomes the user's guide at release. "Docs" in the top navigation leads to the subdomain.
+- **Documentation: how to use it.** The documentation has its own subdomain, docs.systems42.org (live since 2026-12-19, so far a placeholder page), and explains how systems42 works and how to use it: factual, step by step. `/get-started/` links to the Starter Kit and the installation guide on GitHub. The user's guide will move to the documentation site, with a redirect from its old URL. "Docs" in the top navigation leads to the subdomain.
 
 Worked examples belong to the documentation. A blog post may tell the story of an example and what it achieved, then link to the documentation; the instructions live only there.
 
@@ -69,7 +69,7 @@ Marketing language does not suspend "Claim only what exists": benefits yes, inve
 Open, not yet decided or not yet available:
 
 - `/publications/` and `/examples/` have no real content yet. Examples will be published once results are solid.
-- `/get-started/` will become the user's guide on docs.systems42.org at release. Until then the subdomain shows a placeholder page.
+- The user's guide on docs.systems42.org is still in preparation.
 
 ## Brand Commitments
 
@@ -92,6 +92,6 @@ Not available, and not to be invented: testimonials, customer names, case studie
 
 1. **The idea comes first.** Every page helps a visitor understand systems42 before it asks for anything.
 2. **One message, open to every starting point.** Newcomers, vibe coders, agentic teams, practitioners and decision makers read the same explanation; the site does not split into separate tracks. Write for the reader with the least prior knowledge: explain Git, markdown and coding agents briefly where they come up, or link to an explanation. Experienced readers skip.
-3. **Claim only what exists.** The release is "planned for early 2027". Provisional parts are named as provisional.
+3. **Claim only what exists.** The Starter Kit is available. Provisional parts are named as provisional.
 4. **Extend, do not replace.** systems42 is shown as req42 and arc42 made executable, never as their successor.
 5. **Humans decide, AI executes.** This division of work is the core of the approach and should be visible wherever the approach is explained.

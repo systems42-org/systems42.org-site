@@ -16,7 +16,7 @@ primary:
 more:
   - title: Get started
     url: /get-started/
-    note: The user's guide, from the release in early 2027
+    note: Install the Starter Kit from GitHub
   - title: Publications
     url: /publications/
     note: Articles, talks and books
