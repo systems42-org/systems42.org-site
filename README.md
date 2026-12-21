@@ -50,7 +50,7 @@ The dev server (`make dev`) does not make the PDFs, so the PDF links give 404 th
 
 ## Open points
 
-Things that are deliberately provisional. Check this list before the public release.
+Things that are deliberately provisional.
 
 - **When the logo changes**, replace the files listed under Logo, check the colour scales in `_sass/_tokens.scss` (derived from the logo, see the comment there), rerun `npm run og-image` and bump `?v=` of its path in `_config.yml`, because LinkedIn caches the image by URL.
 - **`/publications/` is set to `noindex` and is not in the sitemap**, because it has no content yet and search engines would treat it as a thin page. As soon as it has real content, remove `noindex: true` and `sitemap: false` from its front matter (`_pages/publications.md`). Otherwise it never shows up in search. `/imprint/`, `/privacy/` and `/search/` are also left out of the sitemap, but on purpose and for good.
