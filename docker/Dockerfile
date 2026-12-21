@@ -1,4 +1,5 @@
-FROM ruby:3.4-slim
+# Full name: Podman may ask which registry a short name means.
+FROM docker.io/library/ruby:3.4-slim
 
 LABEL description="systems42.org Jekyll dev image"
 

@@ -8,7 +8,7 @@ Source of [systems42.org](https://systems42.org), a Jekyll site in the style of 
 
 ## Local development
 
-Only `make` and Docker are needed. No Ruby, no gems on your machine.
+Only `make` and Docker or Podman are needed. No Ruby, no gems on your machine.
 
 ```
 make dev          # http://localhost:4242 with live reload
@@ -17,7 +17,9 @@ make check-links  # html-proofer over _site
 make help         # all targets
 ```
 
-The first `make dev` creates `Gemfile.lock` (via `make lock`) and builds the Docker image. After changing the `Gemfile`, run `make update` or `make lock` and then `make build`.
+The first `make dev` creates `Gemfile.lock` (via `make lock`) and builds the container image. After changing the `Gemfile`, run `make update` or `make lock` and then `make build`.
+
+The `Makefile` finds the engine itself (`docker/engine.sh`): it takes the one that is installed or, if both are, the one that runs, Docker first. To choose yourself: `make dev SITE_ENGINE=podman`. Podman on macOS needs its machine running (`podman machine start`). No Compose is needed.
 
 ## Where things live
 
@@ -33,7 +35,7 @@ The first `make dev` creates `Gemfile.lock` (via `make lock`) and builds the Doc
 | Logo | The helix logo: `assets/img/logo.svg` (dark version, for the masthead and footer on `--ink`), `logo-light.svg` (for light backgrounds: flyer, link preview image), `favicon.svg` (light version, used on light and dark tab bars). The PNG/ICO icons (`logo-512.png`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png` on white) are made from the finished logo files, not from the SVG here. The link preview image `og-image.png` (1200x630: headline, the three loops, logo) is rendered by `npm run og-image` from `scripts/og-image.html` and `_includes/loops/*.svg`. |
 | Pages | `_pages/*.md`, layout `page`, `permalink:` in the front matter; `toc:` adds the sub-navigation |
 | Colour and type tokens | `_sass/_tokens.scss` |
-| Docker setup | `docker/` (Dockerfile, compose.yml, entrypoint); driven by the `Makefile` |
+| Container setup (Docker or Podman) | `docker/` (Dockerfile, engine.sh, entrypoint); driven by the `Makefile` |
 | Seminar description and flyers | `_data/course/de.yml` and `en.yml` (text, agenda, key facts; shared by the flyers and /training/), `_flyers/*.md` (one per language), layout `flyer`, styles `_sass/_flyer-sheet.scss`; dates from `_data/events.yml` |
 | Hero figure of the home page | `_includes/hero-loops.svg` (three loops through one spec); styles under `.hero-loops` in `_sass/_home.scss`. Its loop names and drivers repeat `_data/home.yml` by hand |
 | Loop diagrams | `_includes/loops/*.svg` (inlined so they take the page colours); originals in `assets/img/loops/` |
