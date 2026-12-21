@@ -77,6 +77,11 @@ Resolve is triggered by humans who want to improve the existing spec by deciding
 <li><strong>Write back</strong>Humans ask the AI to update the spec, or the rules and guardrails, with the outcome of the discussion.</li>
 </ol>
 
+<figure class="film">
+<iframe src="{{ '/assets/film/resolve-loop.html' | relative_url }}" title="Animation, 30 seconds: in the Resolve loop you pick an open issue, the agent lays out the options without choosing, you decide, and the agent writes the decision into the spec and marks the issue resolved; a postponed issue stays open" loading="lazy"></iframe>
+<figcaption>The Resolve loop in 30 seconds. The transcript is below the player.</figcaption>
+</figure>
+
 ## Technology {#technology}
 
 systems42 keeps the spec as a markdown wiki in the style Andrej Karpathy described: plain files, versioned, readable by humans and machines alike, with harnesses that run the loops.
