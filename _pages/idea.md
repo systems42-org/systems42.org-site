@@ -48,6 +48,11 @@ Humans provide raw input and trigger the AI to fill the spec.
 <li><strong>Ask questions</strong>If not, the AI creates questions or issues to be answered by a human, see Resolve.</li>
 </ol>
 
+<figure class="film">
+<iframe src="{{ '/assets/film/capture-loop.html' | relative_url }}" title="Animation, 30 seconds: the Capture loop turns your inbox into markdown, files and links it in the spec, asks about what is unclear and records an open issue when nobody can answer yet" loading="lazy"></iframe>
+<figcaption>The Capture loop in 30 seconds. The transcript is below the player.</figcaption>
+</figure>
+
 ### Inspect
 
 <div class="idea-loop">{% include loop-figure.html name="inspect" %}</div>

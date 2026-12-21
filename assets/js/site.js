@@ -280,3 +280,13 @@
     if (q0) { runPage(); } else { pInput.focus(); }
   }
 })();
+
+/* Embedded films (assets/film/) report their height, so the frame fits without scrolling. */
+(function () {
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data || !e.data.film) { return; }
+    document.querySelectorAll('.film iframe').forEach(function (f) {
+      if (f.contentWindow === e.source) { f.style.aspectRatio = 'auto'; f.style.height = e.data.height + 'px'; }
+    });
+  });
+})();

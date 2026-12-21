@@ -85,3 +85,4 @@ exclude:
   - .claude/
   - .impeccable/
   - sandbox/
+  - zz_sandbox/
