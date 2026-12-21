@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>systems42 · The Inspect loop in 30 seconds</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:400 800;font-display:swap;src:url("../fonts/AtkinsonHyperlegibleNext-variable.woff2") format("woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:400;font-display:swap;src:url("../fonts/LibreCaslonText-400.woff2") format("woff2")}
+:root{--paper:#F6F4EE;--ink:#202B38;--grey:#8A9399;--mint:#40C4A3;--blue:#5B9BFF;--cyan:#3BC0DC;--navy:#18243A;--red:#B93D32}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--ink);font-family:"Atkinson Hyperlegible Next","Helvetica Neue",Arial,sans-serif}
+main{max-width:1280px;margin:0 auto;background:var(--paper);border-radius:10px;overflow:hidden}
+figure{border-radius:10px 10px 0 0!important;box-shadow:none!important}
+figure{margin:0;aspect-ratio:16/9;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(32,43,56,.06),0 12px 40px -18px rgba(32,43,56,.25)}
+#film{display:block;width:100%;height:auto}
+.serif{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px 0}
+.controls input[type=range]{flex:1 1 220px;accent-color:var(--mint);height:20px;cursor:pointer;margin:0}
+button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid rgba(32,43,56,.18);border-radius:6px;padding:7px 12px;min-height:38px;cursor:pointer}
+button:hover{background:rgba(32,43,56,.06)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:84px}
+button.primary:hover{background:#2f3e52}
+button[aria-pressed="true"],.chapters button[aria-current="true"]{background:rgba(64,196,163,.16);border-color:rgba(64,196,163,.7)}
+.chapters{display:flex;gap:6px}
+time{font-variant-numeric:tabular-nums;font-size:13px;color:#5b656e;min-width:76px}
+details{margin:0;padding:10px 16px 14px;font-size:14px;color:#46515c}
+summary{cursor:pointer;width:max-content;color:var(--ink)}
+details ol{line-height:1.6;max-width:72ch;padding-left:1.3em}
+#film a{cursor:pointer}
+#film a:focus-visible rect.btn{stroke:var(--mint);stroke-width:4}
+@media (max-width:640px){.chapters{order:5;flex-basis:100%}button{padding:6px 9px}}
+</style>
+</head>
+<body>
+<main>
+<figure>
+<svg id="film" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" role="img" aria-labelledby="film-title film-desc">
+<title id="film-title">systems42: the Inspect loop</title>
+<desc id="film-desc">After a Capture, Inspect starts by itself. The agent checks One spec against three rules. It flags two pages that say customer and client for the same thing, and a missing login timeout in the quality requirements. A broken link is mechanical, so the agent fixes it itself. Both findings become open issues in the spec; the spec content itself stays as it is.</desc>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#202B38" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="ah-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#AAB2AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+
+  <symbol id="i-email" viewBox="0 0 64 64"><g stroke="#202B38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#FBFAF5"><path d="M6 17 Q30 16 57 15.5 L58 47 Q34 48 7 48 Z"/><path d="M7 18 L31.5 36 L56.5 17" fill="#D8DCD8"/></g></symbol>
+  <symbol id="i-small" viewBox="0 0 64 64"><g stroke="#202B38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#FBFAF5"><path d="M9 22 L31 21 L52 20 L53 33" fill="none"/><circle cx="9" cy="22" r="5"/><circle cx="31" cy="21" r="5"/><circle cx="52" cy="20" r="5"/><path d="M53 33 L60 40 L53 47 L46 40 Z" fill="#D8DCD8"/></g></symbol>
+  <symbol id="i-transcript" viewBox="0 0 64 64"><g stroke="#202B38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#FBFAF5"><path d="M13 6 L40 5.5 L51 17 L52 57 Q33 59 13 58 Z"/><path d="M40 6 L40 17 L50.5 17" fill="#D8DCD8"/><circle cx="21" cy="24" r="2.3" fill="#202B38" stroke="none"/><path d="M28 24 L41 23.7 M28 30 L37 30" fill="none"/><circle cx="21" cy="40" r="2.3" fill="#202B38" stroke="none"/><path d="M28 40 L42 39.6 M28 46 L35 46" fill="none"/></g></symbol>
+  <symbol id="i-large" viewBox="0 0 64 64"><g stroke="#202B38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#FBFAF5"><path d="M17 20 L32 20 L32 44 L47 44 M32 20 L47 19 M17 45 L32 44" fill="none"/><path d="M5 14 L19 13 L20 26 L6 27 Z"/><path d="M45 13 L58 13 L58 25 L45 25 Z" fill="#D8DCD8"/><circle cx="12" cy="45" r="6"/><path d="M45 38 L58 37 L59 50 L45 51 Z"/></g></symbol>
+  <symbol id="i-agent" viewBox="0 0 64 64"><g stroke="#202B38" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="#FBFAF5"><path d="M29 22 L29 28 M35 22 L35 28" fill="none"/><path d="M19 32 L12 36 L8 31 M45 32 L51 28 L57 29" fill="none"/><path d="M21 44 L27 44 L27 56 L19 56 L19 53 L21 52 Z" fill="#D8DCD8"/><path d="M36 45 L42 45 L42 51 L47 52 L47 55 L36 55 Z" fill="#D8DCD8"/><path d="M18 27 Q31 26 46 26 L45 46 Q33 48 18 46 Z"/><circle cx="32" cy="15.5" r="9.8"/><path d="M24 13 Q31 12 39 13 L39 17 Q32 19 25 17 Z" fill="#202B38"/><circle cx="35.8" cy="15.2" r="1.8" fill="#FBFAF5" stroke="none"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 64 64"><path d="M35 5 L12 36 L27 36 L22 58 L52 24 L36 24 L43 5 Z" fill="#B93D32" stroke="#FBFAF5" stroke-width="3.2" stroke-linejoin="round"/></symbol>
+</defs>
+
+<rect width="1280" height="720" fill="#F6F4EE"/>
+
+<!-- header -->
+<text id="title" class="serif" x="60" y="80" font-size="36" fill="#202B38">The Inspect loop</text>
+<line x1="60" y1="104" x2="1220" y2="104" stroke="#D3D6D0" stroke-width="1.5"/>
+<g aria-hidden="true"><circle cx="1196" cy="64" r="28" fill="none" stroke="#B5544A" stroke-width="2.2"/><text x="1196" y="72.5" text-anchor="middle" font-size="24" font-weight="500" fill="#202B38">42</text></g>
+
+<!-- left scene: everything that dims at the end -->
+<g id="leftScene">
+  <!-- what starts an inspection -->
+  <g id="triggers" opacity="0">
+    <text x="300" y="166" font-size="12" letter-spacing="1.6" fill="#8A9399">INSPECT STARTS</text>
+    <g id="trig1"><rect id="trig1bg" x="300" y="180" width="164" height="40" rx="20" fill="#FFFFFF" stroke="#AAB2AD" stroke-width="2"/><text x="382" y="206" text-anchor="middle" font-size="16" fill="#202B38">after a Capture</text></g>
+    <g><rect x="476" y="180" width="134" height="40" rx="20" fill="#FFFFFF" stroke="#AAB2AD" stroke-width="2"/><text x="543" y="206" text-anchor="middle" font-size="16" fill="#202B38">every night</text></g>
+    <g><rect x="622" y="180" width="150" height="40" rx="20" fill="#FFFFFF" stroke="#AAB2AD" stroke-width="2"/><text x="697" y="206" text-anchor="middle" font-size="16" fill="#202B38">when you ask</text></g>
+  </g>
+
+  <!-- the rules the spec is held to -->
+  <g id="rules" opacity="0">
+    <rect x="36" y="250" width="300" height="312" rx="12" fill="#FFFFFF" stroke="#202B38" stroke-width="2.2"/>
+    <text x="56" y="280" font-size="12" letter-spacing="1.6" fill="#8A9399">RULES</text>
+    <text class="serif" x="56" y="308" font-size="23" fill="#202B38">Your guardrails</text>
+    <line x1="56" y1="322" x2="316" y2="322" stroke="#E2E4DF" stroke-width="1.5"/>
+    <rect id="hl1" x="44" y="330" width="284" height="64" rx="8" fill="rgba(44,107,224,.07)" stroke="#2C6BE0" stroke-width="2.4" opacity="0"/>
+    <rect id="hl2" x="44" y="402" width="284" height="64" rx="8" fill="rgba(44,107,224,.07)" stroke="#2C6BE0" stroke-width="2.4" opacity="0"/>
+    <rect id="hl3" x="44" y="474" width="284" height="64" rx="8" fill="rgba(44,107,224,.07)" stroke="#2C6BE0" stroke-width="2.4" opacity="0"/>
+  </g>
+  <g id="rows"></g>
+
+  <!-- inspect loop -->
+  <path id="rulesArrow" d="M342 430 L352 430" stroke="#AAB2AD" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+  <g id="loopRot">
+    <path d="M358.9 400.2 A115 115 0 0 1 581.1 400.2" fill="none" stroke="#202B38" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+    <path d="M581.1 459.8 A115 115 0 0 1 358.9 459.8" fill="none" stroke="#202B38" stroke-width="3.4" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+    <circle cx="396.1" cy="341.9" r="7" fill="#40C4A3"/>
+  </g>
+  <use href="#i-agent" x="406" y="362" width="128" height="128"/>
+  <circle id="dotMint" cx="482" cy="430" r="6.2" fill="#40C4A3"/>
+  <circle id="dotRed" cx="482" cy="430" r="6.2" fill="#B93D32" opacity="0"/>
+  <text class="serif" x="470" y="522" text-anchor="middle" font-size="20" fill="#202B38">Inspect loop</text>
+</g>
+
+<!-- main flow arrow: the agent looks at the spec -->
+<path id="mainArrow" d="M598 430 L846 430" stroke="#202B38" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah-ink)"/>
+
+<!-- One spec -->
+<g id="spec">
+  <rect x="860" y="232" width="372" height="400" rx="18" fill="#18243A"/>
+  <text class="serif" x="890" y="284" font-size="34" fill="#FFFFFF">One spec</text>
+  <g id="cells"></g>
+  <g id="marks"></g>
+  <rect id="beam" x="0" y="296" width="6" height="150" rx="3" fill="#9CC3FF" opacity="0"/>
+  <line x1="890" y1="470" x2="1204" y2="470" stroke="#33415A" stroke-width="1.5"/>
+  <use href="#i-bolt" x="884" y="480" width="30" height="30"/>
+  <text x="922" y="500" font-size="13" letter-spacing="1.2" fill="#F0A898">OPEN ISSUES</text>
+  <text id="count1" class="serif" x="1204" y="506" text-anchor="end" font-size="30" fill="#FFFFFF">1</text>
+  <text id="count2" class="serif" x="1204" y="506" text-anchor="end" font-size="30" fill="#FFFFFF" opacity="0">2</text>
+  <text id="count3" class="serif" x="1204" y="506" text-anchor="end" font-size="30" fill="#FFFFFF" opacity="0">3</text>
+  <text x="922" y="540" font-size="16" fill="#C9D3E0">Who owns the retry policy?</text>
+  <g id="iss2" opacity="0"><text x="922" y="570" font-size="16" fill="#FFFFFF">Customer or client?</text><text x="1204" y="570" text-anchor="end" font-size="12" fill="#F0A898">new</text></g>
+  <g id="iss3" opacity="0"><text x="922" y="600" font-size="16" fill="#FFFFFF">Login timeout is missing</text><text x="1204" y="600" text-anchor="end" font-size="12" fill="#F0A898">new</text></g>
+</g>
+<g id="flyers"></g>
+
+<!-- captions -->
+<text id="caption" x="640" y="690" text-anchor="middle" font-size="23" fill="#3A4552"></text>
+
+<!-- call to action -->
+<g id="cta" opacity="0" visibility="hidden">
+  <text class="serif" x="70" y="262" font-size="58" fill="#202B38">AI checks.</text>
+  <text class="serif" x="70" y="330" font-size="58" fill="#202B38">You decide.</text>
+  <text x="72" y="388" font-size="21" fill="#46515C">systems42 holds your spec to your rules</text>
+  <text x="72" y="417" font-size="21" fill="#46515C">and tells you what doesn’t fit.</text>
+  <a id="ctaDownload" href="/get-started/" target="_top">
+    <rect class="btn" x="70" y="452" width="290" height="60" rx="9" fill="#202B38" stroke="#202B38"/>
+    <text x="215" y="489" text-anchor="middle" font-size="21" font-weight="600" fill="#FFFFFF">Get started</text>
+  </a>
+  <a id="ctaReplay" href="#" role="button">
+    <rect class="btn" x="378" y="452" width="190" height="60" rx="9" fill="none" stroke="#202B38" stroke-width="2"/>
+    <text x="473" y="489" text-anchor="middle" font-size="20" fill="#202B38">Watch again</text>
+  </a>
+</g>
+</svg>
+</figure>
+
+<div class="controls" role="group" aria-label="Video controls">
+  <button id="play" class="primary" type="button">Play</button>
+  <input id="seek" type="range" min="0" max="30" step="0.01" value="0" aria-label="Seek">
+  <time id="clock">0:00 / 0:30</time>
+  <div class="chapters" aria-label="Chapters">
+    <button type="button" data-t="0">1 Detect</button>
+    <button type="button" data-t="7.5">2 Flag</button>
+    <button type="button" data-t="13.5">3 Fix links</button>
+    <button type="button" data-t="19">4 Issue list</button>
+  </div>
+  <button id="cc" type="button" aria-pressed="true">Captions</button>
+  <button id="sound" type="button" aria-pressed="false" hidden>Sound off</button>
+</div>
+<details>
+  <summary>Transcript</summary>
+  <ol>
+    <li>Inspect runs after a Capture, every night, or when you ask.</li>
+    <li>The agent checks the spec against your rules.</li>
+    <li>Customer here, client there? Two pages use different words for the same thing. Flagged.</li>
+    <li>No login timeout? The quality requirements have a gap. Flagged.</li>
+    <li>A broken link is mechanical. The agent fixes it.</li>
+    <li>Anything that needs judgement goes to you.</li>
+    <li>Every finding becomes an open issue. The spec itself stays as it is.</li>
+    <li>AI checks. You decide. systems42.</li>
+  </ol>
+</details>
+</main>
+
+<script>
+(() => {
+'use strict';
+/* ---------- configuration ---------- */
+const DOWNLOAD_URL = '/get-started/';  // target of the call-to-action button
+const VOICEOVER_SRC = '';              // e.g. 'inspect-voiceover.mp3': recorded track, synced to the timeline
+const END = 30;
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+const seg = (t, a, b) => ease(lin(t, a, b));
+const lerp = (a, b, p) => a + (b - a) * p;
+const win = (t, a, b, d = .3) => Math.min(lin(t, a, a + d), 1 - lin(t, b - d, b));
+const inAny = (t, list) => list.some(([a, b]) => t >= a && t < b);
+const set = (el, attrs) => { for (const k in attrs) el.setAttribute(k, attrs[k]); };
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); set(e, attrs); if (text) e.textContent = text; if (parent) parent.append(e); return e; };
+$('ctaDownload').setAttribute('href', DOWNLOAD_URL);
+
+/* ---------- spec grid: as in the Capture and Resolve films ---------- */
+const CELL = 38, GAP = 8, GX = 890, GY = 304;
+const colorOf = g => ['#40C4A3', '#5B9BFF', '#3BC0DC'][g];
+const LAYOUT = [
+  [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1]],
+  [[0, 4], [0, 5], [0, 6], [1, 5], [1, 6]],
+  [[2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6]],
+];
+const cells = [];
+for (let g = 0; g < 3; g++) LAYOUT[g].forEach(([row, col], i) => {
+  const x = GX + col * (CELL + GAP), y = GY + row * (CELL + GAP) + (g === 2 ? 10 : 0);
+  const rect = mk('rect', { x, y, width: CELL, height: CELL, rx: 6, fill: colorOf(g) }, $('cells'));
+  cells.push({ r: g, c: i, x, y, cx: x + CELL / 2, cy: y + CELL / 2, rect });
+});
+const cellAt = (r, c) => cells.find(x => x.r === r && x.c === c);
+
+/* ---------- the rules and what the agent finds ---------- */
+const RULES = [
+  { name: 'One term per meaning',     result: '1 finding',       bad: true,  at: 8.4 },
+  { name: 'Quality goals complete',   result: '1 finding',       bad: true,  at: 11.2 },
+  { name: 'Links point to real pages', result: '1 link fixed',    bad: false, at: 15.2 },
+];
+RULES.forEach((r, i) => {
+  const y = 330 + i * 72;
+  const g = mk('g', {}, $('rows'));
+  r.dot = mk('circle', { cx: 66, cy: y + 24, r: 9, fill: 'none', stroke: '#AAB2AD', 'stroke-width': 2.4 }, g);
+  r.bolt = mk('use', { href: '#i-bolt', x: 50, y: y + 8, width: 32, height: 32, opacity: 0 }, g);
+  r.ok = mk('g', { opacity: 0 }, g);
+  mk('rect', { x: 54, y: y + 12, width: 24, height: 24, rx: 5, fill: '#5B9BFF' }, r.ok);
+  mk('path', { d: `M59 ${y + 24} L64 ${y + 30} L73 ${y + 18}`, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 2.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, r.ok);
+  mk('text', { x: 92, y: y + 28, 'font-size': 16.5, fill: '#202B38' }, g, r.name);
+  r.wait = mk('text', { x: 92, y: y + 50, 'font-size': 12.5, fill: '#8A9399' }, g, 'not checked yet');
+  r.checking = mk('text', { x: 92, y: y + 50, 'font-size': 12.5, 'font-style': 'italic', fill: '#2C6BE0', opacity: 0 }, g, 'checking …');
+  r.res = mk('text', { x: 92, y: y + 50, 'font-size': 12.5, fill: r.bad ? '#B93D32' : '#2C6BE0', opacity: 0 }, g, r.result);
+  r.g = g;
+});
+
+// finding 1: "customer" in a requirement, "client" in the domain terms
+const F1 = [cellAt(0, 1), cellAt(2, 4)];
+const f1Line = mk('path', { d: `M${F1[0].cx} ${F1[0].cy} Q${(F1[0].cx + F1[1].cx) / 2 + 30} ${(F1[0].cy + F1[1].cy) / 2 - 10} ${F1[1].cx} ${F1[1].cy}`, fill: 'none', stroke: '#F07A6A', 'stroke-width': 2.4, 'stroke-dasharray': '6 6', opacity: 0 }, $('marks'));
+const f1Rings = F1.map(c => mk('rect', { x: c.x - 5, y: c.y - 5, width: CELL + 10, height: CELL + 10, rx: 9, fill: 'none', stroke: '#F07A6A', 'stroke-width': 3, opacity: 0 }, $('marks')));
+const f1Tags = [
+  mk('text', { x: F1[0].cx, y: F1[0].y - 9, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#F0A898', opacity: 0 }, $('marks'), 'customer'),
+  mk('text', { x: F1[1].cx, y: F1[1].y + CELL + 20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#F0A898', opacity: 0 }, $('marks'), 'client'),
+];
+// finding 2: the quality requirements lack the login timeout
+const F2 = cellAt(2, 1);
+const f2Ring = mk('rect', { x: F2.x - 5, y: F2.y - 5, width: CELL + 10, height: CELL + 10, rx: 9, fill: 'none', stroke: '#F07A6A', 'stroke-width': 3, 'stroke-dasharray': '5 5', opacity: 0 }, $('marks'));
+const f2Tag = mk('text', { x: F2.cx, y: F2.y + CELL + 20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: '#F0A898', opacity: 0 }, $('marks'), 'gap');
+// mechanical: a broken link between two arc42 sections, repaired
+const L = [cellAt(1, 0), cellAt(1, 2)];
+const linkBroken = mk('g', { opacity: 0 }, $('marks'));
+mk('path', { d: `M${L[0].cx} ${L[0].cy} Q${(L[0].cx + L[1].cx) / 2} ${L[0].cy - 34} ${(L[0].cx + L[1].cx) / 2 - 8} ${L[0].cy - 24}`, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, linkBroken);
+mk('path', { d: `M${(L[0].cx + L[1].cx) / 2 - 4} ${L[0].cy - 38} l8 8 m0 -8 l-8 8`, stroke: '#F07A6A', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, linkBroken);
+const linkFixed = mk('path', { d: `M${L[0].cx} ${L[0].cy} Q${(L[0].cx + L[1].cx) / 2} ${L[0].cy - 44} ${L[1].cx} ${L[1].cy}`, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0 }, $('marks'));
+const fixLen = linkFixed.getTotalLength();
+linkFixed.setAttribute('stroke-dasharray', fixLen);
+
+// findings travel to the issue list
+const FLY = [
+  { from: [(F1[0].cx + F1[1].cx) / 2, (F1[0].cy + F1[1].cy) / 2], to: [912, 565], t: [19.6, 20.5] },
+  { from: [F2.cx, F2.cy], to: [912, 595], t: [21.0, 21.9] },
+];
+FLY.forEach(f => { f.el = mk('use', { href: '#i-bolt', width: 30, height: 30, opacity: 0 }, $('flyers')); });
+
+/* ---------- script ---------- */
+const PROCESS = [[1.6, 2.6], [3.4, 7.2], [13.8, 14.8], [19.2, 20.2]];
+const SCANS = [[4.0, 6.9]];
+const FLAGGING = [[7.6, 13.4]];
+const TITLES = [
+  [0, 'The Inspect loop'],
+  [3.0, '1 · Detect'],
+  [7.5, '2 · Flag'],
+  [13.5, '3 · Fix only the mechanical'],
+  [19.0, '4 · Update the issue list'],
+  [26.4, 'systems42'],
+];
+const CAPTIONS = [
+  [0.2, 3.3, 'Inspect runs after a Capture, every night, or when you ask.'],
+  [3.4, 7.3, 'The agent checks the spec against your rules.'],
+  [7.6, 10.4, 'Customer here, client there? Flagged.'],
+  [10.6, 13.4, 'No login timeout? Flagged as a gap.'],
+  [13.6, 16.4, 'A broken link is mechanical. The agent fixes it.'],
+  [16.6, 19.2, 'Anything that needs judgement goes to you.'],
+  [19.4, 22.6, 'Every finding becomes an open issue.'],
+  [22.8, 26.2, 'The spec itself stays as it is.'],
+];
+const CHAPTERS = [0, 7.5, 13.5, 19];
+const CHECKING = [[4.0, 8.4], [5.0, 11.2], [6.0, 15.2]];  // per rule: checking from … until its result
+let captionsOn = true;
+
+/* ---------- render: everything is a pure function of t ---------- */
+function render(t) {
+  // title (cross-fade around boundaries)
+  let ti = 0; TITLES.forEach((x, i) => { if (t >= x[0]) ti = i; });
+  const titleEl = $('title');
+  if (titleEl.textContent !== TITLES[ti][1]) titleEl.textContent = TITLES[ti][1];
+  const dPrev = t - TITLES[ti][0], dNext = ti + 1 < TITLES.length ? TITLES[ti + 1][0] - t : 9;
+  titleEl.setAttribute('opacity', ti === 0 && t < .3 ? 1 : clamp(Math.min(dPrev, dNext) / .25));
+
+  const pulse = .7 + .3 * Math.sin(t * 7);
+
+  // triggers: this time it is "after a Capture"
+  $('triggers').setAttribute('opacity', lin(t, .2, .7) * (1 - .6 * seg(t, 3.2, 3.8)));
+  const on = lin(t, 1.0, 1.3);
+  set($('trig1bg'), { stroke: on > .5 ? '#40C4A3' : '#AAB2AD', fill: on > .5 ? '#E3F6F0' : '#FFFFFF', 'stroke-width': on > .5 ? 2.8 : 2 });
+
+  // rules
+  $('rules').setAttribute('opacity', lin(t, 2.6, 3.2));
+  $('rows').setAttribute('opacity', lin(t, 2.6, 3.2));
+  $('rulesArrow').setAttribute('opacity', 0);
+  RULES.forEach((r, i) => {
+    const [a, b] = CHECKING[i];
+    const checking = t >= a && t < b;
+    r.wait.setAttribute('opacity', t < a ? 1 : 0);
+    r.checking.setAttribute('opacity', checking ? .6 + .4 * Math.abs(Math.sin(t * 4)) : 0);
+    r.res.setAttribute('opacity', lin(t, b, b + .3));
+    r.dot.setAttribute('opacity', 1 - lin(t, b, b + .2));
+    r.dot.setAttribute('stroke', checking ? '#2C6BE0' : '#AAB2AD');
+    (r.bad ? r.bolt : r.ok).setAttribute('opacity', lin(t, b, b + .3) * (r.bad ? pulse : 1));
+  });
+  $('hl1').setAttribute('opacity', win(t, 7.6, 10.4, .25));
+  $('hl2').setAttribute('opacity', win(t, 10.6, 13.4, .25));
+  $('hl3').setAttribute('opacity', win(t, 13.6, 16.4, .25));
+
+  // loop + robot indicator: red while it flags
+  const angle = PROCESS.reduce((s, [a, b]) => s + seg(t, a, b) * 360 * Math.max(1, Math.round((b - a) / 1.5)), 0);
+  $('loopRot').setAttribute('transform', `rotate(${angle} 470 430)`);
+  const red = Math.max(...FLAGGING.map(([a, b]) => win(t, a, b, .25)));
+  $('dotRed').setAttribute('opacity', red);
+  const busy = inAny(t, PROCESS) ? .6 + .4 * Math.abs(Math.sin(t * 9)) : 1;
+  $('dotMint').setAttribute('opacity', (1 - red) * busy);
+
+  // scanning beam over the spec
+  const beam = $('beam');
+  const sc = SCANS.find(([a, b]) => t >= a && t < b);
+  if (sc) {
+    const k = lin(t, sc[0], sc[1]);
+    const bx = lerp(884, 1210, k);
+    set(beam, { x: bx - 3, opacity: win(t, sc[0], sc[1], .2) * .9 });
+    cells.forEach(c => c.rect.setAttribute('opacity', Math.abs(c.cx - bx) < 26 ? 1 : .6));
+  } else {
+    beam.setAttribute('opacity', 0);
+    cells.forEach(c => c.rect.setAttribute('opacity', .6));
+  }
+
+  // finding 1
+  const f1 = lin(t, 7.8, 8.3) * (1 - lin(t, 20.2, 20.6));
+  f1Rings.forEach(r => r.setAttribute('opacity', f1));
+  f1Line.setAttribute('opacity', f1);
+  f1Line.setAttribute('stroke-dashoffset', -t * 12);
+  f1Tags.forEach(x => x.setAttribute('opacity', f1));
+  // finding 2
+  const f2 = lin(t, 10.8, 11.3) * (1 - lin(t, 21.6, 22.0));
+  f2Ring.setAttribute('opacity', f2);
+  f2Ring.setAttribute('stroke-dashoffset', -t * 10);
+  f2Tag.setAttribute('opacity', f2);
+  // the broken link, fixed
+  linkBroken.setAttribute('opacity', lin(t, 13.8, 14.2) * (1 - lin(t, 14.9, 15.1)));
+  linkFixed.setAttribute('opacity', t >= 14.9 ? .85 : 0);
+  linkFixed.setAttribute('stroke-dashoffset', fixLen * (1 - seg(t, 14.9, 15.4)));
+
+  // findings travel to the issue list
+  FLY.forEach(f => {
+    const [a, b] = f.t;
+    if (t >= a && t < b + .05) {
+      const k = seg(t, a, b);
+      const x = lerp(f.from[0], f.to[0], k), y = lerp(f.from[1], f.to[1], k) - Math.sin(k * Math.PI) * 40;
+      set(f.el, { x: x - 15, y: y - 15, opacity: 1 - lin(t, b - .1, b + .05) });
+    } else f.el.setAttribute('opacity', 0);
+  });
+  $('iss2').setAttribute('opacity', lin(t, 20.4, 20.8));
+  $('iss3').setAttribute('opacity', lin(t, 21.8, 22.2));
+  $('count1').setAttribute('opacity', 1 - lin(t, 20.4, 20.7));
+  $('count2').setAttribute('opacity', lin(t, 20.4, 20.7) * (1 - lin(t, 21.8, 22.1)));
+  $('count3').setAttribute('opacity', lin(t, 21.8, 22.1));
+
+  // ending: dim the process, invite
+  $('leftScene').setAttribute('opacity', 1 - .95 * seg(t, 26.4, 27.2));
+  $('mainArrow').setAttribute('opacity', 1 - .8 * seg(t, 26.4, 27.2));
+  const ctaOp = seg(t, 26.6, 27.4);
+  set($('cta'), { opacity: ctaOp, visibility: ctaOp > .02 ? 'visible' : 'hidden' });
+
+  // captions
+  let cap = '', capOp = 0;
+  if (captionsOn) for (const [a, b, txt] of CAPTIONS) if (t >= a && t < b) { cap = txt; capOp = win(t, a, b, .25); }
+  const capEl = $('caption');
+  if (capEl.textContent !== cap) capEl.textContent = cap;
+  capEl.setAttribute('opacity', capOp);
+}
+
+/* ---------- player ---------- */
+let t = 0, playing = false, t0 = 0, clock0 = 0;
+const playBtn = $('play'), seekEl = $('seek');
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let audio = null;
+if (VOICEOVER_SRC) {
+  audio = new Audio(VOICEOVER_SRC);
+  audio.preload = 'auto';
+  audio.muted = true;
+  audio.addEventListener('canplay', () => { $('sound').hidden = false; }, { once: true });
+}
+function syncAudio() {
+  if (!audio) return;
+  if (Math.abs(audio.currentTime - t) > .15) audio.currentTime = Math.min(t, audio.duration || t);
+  if (playing && t < END) audio.play().catch(() => {}); else audio.pause();
+}
+function ui() {
+  seekEl.value = t;
+  $('clock').textContent = `${fmt(t)} / ${fmt(END)}`;
+  playBtn.textContent = playing ? 'Pause' : (t >= END ? 'Replay' : 'Play');
+  let ch = 0; CHAPTERS.forEach((c, i) => { if (t >= c) ch = i; });
+  document.querySelectorAll('.chapters button').forEach((b, i) => b.setAttribute('aria-current', i === ch && t < 26.4 ? 'true' : 'false'));
+}
+function frame(now) {
+  if (playing) {
+    t = Math.min(END, t0 + (now - clock0) / 1000);
+    if (t >= END) { playing = false; syncAudio(); }
+  }
+  render(t); ui();
+  if (playing) requestAnimationFrame(frame);
+}
+function play() {
+  if (t >= END) t = 0;
+  playing = true; t0 = t; clock0 = performance.now();
+  syncAudio(); requestAnimationFrame(frame);
+}
+function pause() { playing = false; syncAudio(); render(t); ui(); }
+function seek(s) {
+  t = clamp(s, 0, END); t0 = t; clock0 = performance.now();
+  if (audio) audio.currentTime = t;
+  syncAudio(); render(t); ui();
+}
+playBtn.addEventListener('click', () => playing ? pause() : play());
+seekEl.addEventListener('input', () => seek(+seekEl.value));
+document.querySelectorAll('.chapters button').forEach(b => b.addEventListener('click', () => { seek(+b.dataset.t); if (!playing) play(); }));
+$('cc').addEventListener('click', e => { captionsOn = !captionsOn; e.currentTarget.setAttribute('aria-pressed', captionsOn); render(t); });
+$('sound').addEventListener('click', e => {
+  audio.muted = !audio.muted;
+  e.currentTarget.setAttribute('aria-pressed', !audio.muted);
+  e.currentTarget.textContent = audio.muted ? 'Sound off' : 'Sound on';
+  syncAudio();
+});
+$('ctaReplay').addEventListener('click', e => { e.preventDefault(); seek(0); play(); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,summary')) return;
+  if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); playing ? pause() : play(); }
+  if (e.key === 'ArrowRight') seek(t + 2);
+  if (e.key === 'ArrowLeft') seek(t - 2);
+});
+
+/* tell an embedding page how tall the player is */
+const report = () => { if (parent !== window) parent.postMessage({ film: 'inspect-loop', height: document.documentElement.scrollHeight }, location.origin); };
+addEventListener('load', report); addEventListener('resize', report);
+document.querySelector('details').addEventListener('toggle', report);
+if ('ResizeObserver' in window) new ResizeObserver(report).observe(document.body);
+
+/* reduced motion: show the final frame, play only on request */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const params = new URLSearchParams(location.search);
+if (params.has('t')) seek(+params.get('t'));
+else if (reduced) seek(END);
+else seek(0);
+
+/* autoplay once when the film scrolls into view; pause when it leaves */
+if (!reduced && !params.has('t') && 'IntersectionObserver' in window) {
+  let started = false;
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting && !started) { started = true; play(); }
+    else if (!en.isIntersecting && playing) pause();
+  }, { threshold: .5 }).observe($('film'));
+}
+})();
+</script>
+</body>
+</html>
+

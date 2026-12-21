@@ -86,3 +86,4 @@ exclude:
   - .impeccable/
   - sandbox/
   - zz_sandbox/
+  - film-production/
