@@ -9,7 +9,7 @@ Privacy statement (Datenschutzerklärung) according to the EU General Data Prote
 
 ## In short
 
-This site sets no cookies, uses no analytics or tracking, and loads no third-party scripts, fonts or embedded content. Everything you see is served from systems42.org. The only personal data processed are the technical access data any web server sees, and what you send us by email.
+This site and docs.systems42.org set no cookies and load no third-party fonts or embedded content. The only third-party script is Plausible, a cookie-free web analytics service that counts visits without storing personal data (see [Web analytics](#web-analytics)). The only personal data processed are the technical access data any web server sees, and what you send us by email.
 
 ## Controller (Verantwortlicher)
 
@@ -23,6 +23,12 @@ The site is a set of static files hosted on GitHub Pages, a service of GitHub, I
 As GitHub is based in the USA, data may be transferred there. How GitHub protects this data is described in [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 
 Legal basis: our legitimate interest in providing a secure, working website (Art. 6 (1) (f) GDPR).
+
+## Web analytics
+
+To learn which pages are read and how visitors find us, systems42.org and docs.systems42.org use Plausible Analytics, a service of Plausible Insights OÜ, Västriku tn 2, 50403 Tartu, Estonia. Plausible sets no cookies, stores nothing in your browser and does not track you across sites or devices. Your IP address is used only briefly, together with your browser's user agent and a key that changes daily, to tell visits apart; it is never stored. We see only aggregate numbers, such as visits per page, referring sites, countries, browsers and device types. The data are processed on servers in the EU. Details: [Plausible's data policy](https://plausible.io/data-policy).
+
+Legal basis: our legitimate interest in understanding how the site is used, so that we can improve it (Art. 6 (1) (f) GDPR). You can object at any time (Art. 21 GDPR), for example by blocking plausible.io in your browser or with a content blocker.
 
 ## Stored in your browser
 
