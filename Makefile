@@ -1,33 +1,52 @@
 .DEFAULT_GOAL := help
 
-# Fixed local dev port for this site (arc42.org uses 4200). Changing it here is
-# not enough: docker/compose.yml and docker/Dockerfile pass the same number to Jekyll.
+# Fixed local dev port for this site, so it can run next to the other 42-family
+# dev servers (arc42.org uses 4200).
 SITE_PORT ?= 4242
-COMPOSE := docker compose -f docker/compose.yml
+
+# Docker or Podman: docker/engine.sh finds the one that runs, Docker first.
+# To choose yourself: make dev SITE_ENGINE=podman
+export SITE_ENGINE
+ENGINE    := docker/engine.sh
+IMAGE     := systems42-site:latest
+CONTAINER := systems42-site-dev
+CACHES    := systems42-site-jekyll-cache systems42-site-sass-cache
+RUN       := $(ENGINE) run --rm --init -v "$(CURDIR)":/site \
+	-v systems42-site-jekyll-cache:/site/.jekyll-cache \
+	-v systems42-site-sass-cache:/site/.sass-cache
+
+# Removes the dev container from both engines: it may run in the one that
+# docker/engine.sh does not pick now.
+REMOVE_DEV = for e in docker podman $(SITE_ENGINE); do $$e rm -f $(CONTAINER) >/dev/null 2>&1 || true; done
 
 .PHONY: help dev build stop site flyer check-links lock clean install update shell logs
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+	@echo "  Docker or Podman: make picks the one that runs, Docker first."
+	@echo "  To choose:  make dev SITE_ENGINE=podman   (or SITE_ENGINE=docker)"
+	@echo "  Now in use: $$($(ENGINE) 2>/dev/null || echo 'none, start Docker or Podman')"
 
-dev: Gemfile.lock ## Start the local Jekyll dev server with live reload (http://localhost:4242)
-	@echo "==> Open http://localhost:$(SITE_PORT)  (not http://0.0.0.0:$(SITE_PORT), Firefox refuses that)"
-	@$(COMPOSE) down --remove-orphans >/dev/null 2>&1 || true
-	@holder=$$(docker ps --filter "publish=$(SITE_PORT)" --format '{{.Names}}'); \
+dev: build ## Start the local Jekyll dev server with live reload (http://localhost:4242)
+	@$(REMOVE_DEV)
+	@holder=$$($(ENGINE) ps --format '{{.Names}} {{.Ports}}' | awk '/:$(SITE_PORT)->/ { print $$1; exit }'); \
 	if [ -n "$$holder" ]; then \
-		echo "==> Port $(SITE_PORT) is already in use by container $$holder. Stop it first: docker stop $$holder"; \
+		echo "==> Port $(SITE_PORT) is already in use by container $$holder. Stop it first: $$($(ENGINE)) stop $$holder"; \
 		exit 1; \
 	fi
-	$(COMPOSE) up --build
+	@echo "==> Open http://localhost:$(SITE_PORT)  (not http://0.0.0.0:$(SITE_PORT), Firefox refuses that)"
+	$(RUN) --name $(CONTAINER) --stop-signal SIGINT -p $(SITE_PORT):$(SITE_PORT) -e JEKYLL_ENV=development $(IMAGE) \
+		bundle exec jekyll serve --host 0.0.0.0 --port $(SITE_PORT) --watch --livereload --livereload-port 35742 --force_polling
 
-build: Gemfile.lock ## Build the Docker dev image (systems42-site:latest) from the Gemfile-pinned gems
-	$(COMPOSE) build
+build: Gemfile.lock ## Build the dev image (systems42-site:latest) from the Gemfile-pinned gems
+	$(ENGINE) build -t $(IMAGE) -f docker/Dockerfile .
 
 stop: ## Stop and remove the running dev container
-	$(COMPOSE) down
+	@$(REMOVE_DEV)
 
 site: build ## Generate the static site into _site/ (production settings)
-	$(COMPOSE) run --rm -e JEKYLL_ENV=production jekyll bundle exec jekyll build
+	$(RUN) -e JEKYLL_ENV=production $(IMAGE) bundle exec jekyll build
 
 flyer: site node_modules ## Print the flyers (_flyers/) to PDF into _site/assets/ (needs Node; installs Playwright on first run)
 	npm run flyer
@@ -39,26 +58,27 @@ node_modules: package-lock.json
 	@touch node_modules
 
 check-links: flyer ## Validate internal links, images and HTML in the built _site (html-proofer)
-	$(COMPOSE) run --rm jekyll bundle exec htmlproofer ./_site --disable-external --allow-hash-href --ignore-urls '/^\/privacy\/|^\/imprint\//'
+	$(RUN) $(IMAGE) bundle exec htmlproofer ./_site --disable-external --allow-hash-href --ignore-urls '/^\/privacy\/|^\/imprint\//'
 
 lock: ## (Re)create Gemfile.lock without any local Ruby, using the official ruby image
-	docker run --rm -v "$(CURDIR)":/site -w /site ruby:3.4-slim sh -c "gem install bundler:2.6.9 >/dev/null && bundle lock"
+	$(ENGINE) run --rm -v "$(CURDIR)":/site -w /site docker.io/library/ruby:3.4-slim sh -c "gem install bundler:2.6.9 >/dev/null && bundle lock"
 
 Gemfile.lock:
 	$(MAKE) lock
 
-clean: ## Remove generated _site and the Docker cache volumes (a full reset)
+clean: ## Remove generated _site and the cache volumes (a full reset)
 	rm -rf _site .sass-cache .jekyll-cache .jekyll-metadata
-	-$(COMPOSE) down -v --remove-orphans
+	@$(REMOVE_DEV)
+	-$(ENGINE) volume rm -f $(CACHES)
 
 install: build ## Install/refresh gems into the dev image after editing the Gemfile
-	$(COMPOSE) run --rm jekyll bundle install
+	$(RUN) $(IMAGE) bundle install
 
 update: build ## Update gems to their latest allowed versions (rewrites Gemfile.lock)
-	$(COMPOSE) run --rm jekyll bundle update
+	$(RUN) $(IMAGE) sh -c "bundle config set frozen false && bundle update"
 
 shell: build ## Open a shell inside the dev container
-	$(COMPOSE) run --rm jekyll bash
+	$(RUN) -it $(IMAGE) bash
 
 logs: ## Tail logs from the running dev container
-	$(COMPOSE) logs -f jekyll
+	$(ENGINE) logs -f $(CONTAINER)
