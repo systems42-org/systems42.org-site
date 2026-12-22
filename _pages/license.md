@@ -8,13 +8,17 @@ description: "Your content will always be yours. What the systems42 license cove
 
 ## What you may do with our material
 
-Use it, copy it, change it, share it and sell it, privately or in your company, free of charge. We ask for one thing: **if you pass our material on, give credit.** Name systems42, link to the license and say what you changed.
+Use it, copy it, change it, share it and sell it, free of charge.
+
+- **Inside your organization**, change the method as you like. You never have to publish anything.
+- **If you pass our material on**, give credit: name systems42 and link to the license.
+- **If you pass on a changed version of the method**, also say what you changed and use the same license.
 
 ## The licenses
 
-- **Text, templates, skills and images:** [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). Here is the [full legal text](https://creativecommons.org/licenses/by/4.0/legalcode.en).
+- **The systems42 method**, with its metamodel, templates, skills and docs: [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0), like arc42 and req42, on which it builds. Here is the [full legal text](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en).
 - **Program code**, such as the dashboard and the scripts: [MIT License](https://opensource.org/license/mit). Keep the copyright and license notice when you pass the code on.
-- **Material taken from arc42 and req42** keeps its own license, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). If you publish a changed version of that material, use the same license.
+- **Text and images on this website:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 This page is a summary. The license texts are what counts.
 
