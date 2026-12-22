@@ -3,8 +3,7 @@ set -eu
 
 # Commands that manage or bypass the bundle themselves are exempt from the
 # staleness check below, otherwise refreshing an out-of-date Gemfile.lock
-# (make install / make update / make lock) would be blocked by the very
-# check it is meant to satisfy.
+# from `make shell` would be blocked by the very check it is meant to satisfy.
 case "${1:-}" in
   bash|sh)
     exec "$@"

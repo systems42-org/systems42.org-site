@@ -17,7 +17,7 @@ make check-links  # html-proofer over _site
 make help         # all targets
 ```
 
-The first `make dev` creates `Gemfile.lock` (via `make lock`) and builds the container image. After changing the `Gemfile`, run `make update` or `make lock` and then `make build`.
+The first `make dev` creates `Gemfile.lock` (via `make lock`) and builds the container image. After changing the `Gemfile`, run `make lock`, or `make update` to raise all gems to their latest allowed versions. The next `make dev` rebuilds the image.
 
 The `Makefile` finds the engine itself (`docker/engine.sh`): it takes the one that is installed or, if both are, the one that runs, Docker first. To choose yourself: `make dev SITE_ENGINE=podman`. Podman on macOS needs its machine running (`podman machine start`). No Compose is needed.
 

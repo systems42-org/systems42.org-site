@@ -3,6 +3,9 @@
 # Fixed local dev port for this site, so it can run next to the other 42-family
 # dev servers (arc42.org uses 4200).
 SITE_PORT ?= 4242
+# The browser listens here for live reload. The page asks for this port, so it is
+# the same outside the container.
+RELOAD_PORT := 35742
 
 # Docker or Podman: docker/engine.sh finds the one that runs, Docker first.
 # To choose yourself: make dev SITE_ENGINE=podman
@@ -19,7 +22,7 @@ RUN       := $(ENGINE) run --rm --init -v "$(CURDIR)":/site \
 # docker/engine.sh does not pick now.
 REMOVE_DEV = for e in docker podman $(SITE_ENGINE); do $$e rm -f $(CONTAINER) >/dev/null 2>&1 || true; done
 
-.PHONY: help dev build stop site flyer check-links lock clean install update shell logs
+.PHONY: help dev build stop site flyer check-links lock clean update shell logs
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -36,8 +39,8 @@ dev: build ## Start the local Jekyll dev server with live reload (http://localho
 		exit 1; \
 	fi
 	@echo "==> Open http://localhost:$(SITE_PORT)  (not http://0.0.0.0:$(SITE_PORT), Firefox refuses that)"
-	$(RUN) --name $(CONTAINER) --stop-signal SIGINT -p $(SITE_PORT):$(SITE_PORT) -e JEKYLL_ENV=development $(IMAGE) \
-		bundle exec jekyll serve --host 0.0.0.0 --port $(SITE_PORT) --watch --livereload --livereload-port 35742 --force_polling
+	$(RUN) --name $(CONTAINER) --stop-signal SIGINT -p $(SITE_PORT):$(SITE_PORT) -p $(RELOAD_PORT):$(RELOAD_PORT) -e JEKYLL_ENV=development $(IMAGE) \
+		bundle exec jekyll serve --host 0.0.0.0 --port $(SITE_PORT) --watch --livereload --livereload-port $(RELOAD_PORT) --force_polling
 
 build: Gemfile.lock ## Build the dev image (systems42-site:latest) from the Gemfile-pinned gems
 	$(ENGINE) build -t $(IMAGE) -f docker/Dockerfile .
@@ -60,8 +63,16 @@ node_modules: package-lock.json
 check-links: flyer ## Validate internal links, images and HTML in the built _site (html-proofer)
 	$(RUN) $(IMAGE) bundle exec htmlproofer ./_site --disable-external --allow-hash-href --ignore-urls '/^\/privacy\/|^\/imprint\//'
 
-lock: ## (Re)create Gemfile.lock without any local Ruby, using the official ruby image
-	$(ENGINE) run --rm -v "$(CURDIR)":/site -w /site docker.io/library/ruby:3.4-slim sh -c "gem install bundler:2.6.9 >/dev/null && bundle lock"
+# `lock` and `update` use the plain ruby image, not the dev image: that one cannot
+# be built while Gemfile.lock does not match an edited Gemfile.
+BUNDLE_LOCK = $(ENGINE) run --rm -v "$(CURDIR)":/site -w /site docker.io/library/ruby:3.4-slim \
+	sh -c "gem install bundler:2.6.9 >/dev/null && bundle lock $(1)"
+
+lock: ## Bring Gemfile.lock in line with the Gemfile, keeping gem versions where possible
+	$(call BUNDLE_LOCK)
+
+update: ## Update all gems in Gemfile.lock to their latest allowed versions
+	$(call BUNDLE_LOCK,--update)
 
 Gemfile.lock:
 	$(MAKE) lock
@@ -70,12 +81,6 @@ clean: ## Remove generated _site and the cache volumes (a full reset)
 	rm -rf _site .sass-cache .jekyll-cache .jekyll-metadata
 	@$(REMOVE_DEV)
 	-$(ENGINE) volume rm -f $(CACHES)
-
-install: build ## Install/refresh gems into the dev image after editing the Gemfile
-	$(RUN) $(IMAGE) bundle install
-
-update: build ## Update gems to their latest allowed versions (rewrites Gemfile.lock)
-	$(RUN) $(IMAGE) sh -c "bundle config set frozen false && bundle update"
 
 shell: build ## Open a shell inside the dev container
 	$(RUN) -it $(IMAGE) bash
