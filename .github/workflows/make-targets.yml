@@ -31,6 +31,8 @@ jobs:
           test "$(docker/engine.sh)" = "${{ matrix.engine }}"
       - run: make lock
       - run: make site
+      - name: Generated files belong to the calling user, not to root
+        run: test -O Gemfile.lock && test -O _site/index.html
       - name: Dev server, live reload port, stop
         run: |
           make dev > dev.log 2>&1 &
