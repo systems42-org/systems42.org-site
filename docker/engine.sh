@@ -57,4 +57,14 @@ if [ "$1" = run ] && [ "$is_podman" = yes ]; then
   # label=disable: read the mounted repository on Linux with SELinux switched on.
   set -- run --security-opt label=disable "$@"
 fi
+
+# Docker on Linux would write _site and Gemfile.lock as root. Run as the calling
+# user there. Not needed where root in the container is that user already: Podman
+# and Docker without root, and the virtual machine on macOS.
+if [ "$1" = run ] && [ "$is_podman" = no ] && [ "$(uname -s)" = Linux ] && [ "$(id -u)" != 0 ]; then
+  case "$("$engine" info -f '{{.SecurityOptions}}' 2>/dev/null)" in
+    *rootless*) ;;
+    *) shift; set -- run --user "$(id -u):$(id -g)" -e HOME=/tmp "$@" ;;
+  esac
+fi
 exec "$engine" "$@"

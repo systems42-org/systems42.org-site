@@ -1,0 +1,48 @@
+# Runs the make targets for local development on Linux, with Docker and with Podman.
+name: Make targets
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: make-targets-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [docker, podman]
+    env:
+      SITE_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Engine
+        run: |
+          ${{ matrix.engine }} --version
+          test "$(docker/engine.sh)" = "${{ matrix.engine }}"
+      - run: make lock
+      - run: make site
+      - name: Generated files belong to the calling user, not to root
+        run: test -O Gemfile.lock && test -O _site/index.html
+      - name: Dev server, live reload port, stop
+        run: |
+          make dev > dev.log 2>&1 &
+          for i in $(seq 60); do
+            curl -sf -o /dev/null http://localhost:4242/ && break
+            sleep 1
+          done
+          curl -sf http://localhost:4242/ | grep -q '<html' || { cat dev.log; exit 1; }
+          curl -sf -o /dev/null http://localhost:35742/livereload.js || { cat dev.log; exit 1; }
+          make stop
+          test -z "$(${{ matrix.engine }} ps -aq --filter name=systems42-site-dev)"
+      - run: make update
+      - run: make clean

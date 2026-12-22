@@ -21,6 +21,11 @@ RUN bundle config set path /usr/local/bundle \
 COPY docker/jekyll-entrypoint.sh /usr/local/bin/jekyll-entrypoint
 RUN chmod +x /usr/local/bin/jekyll-entrypoint
 
+# New cache volumes take these permissions, so any user can write to them
+# (docker/engine.sh runs Docker on Linux as the calling user).
+RUN mkdir -p /site/.jekyll-cache /site/.sass-cache \
+    && chmod 1777 /site/.jekyll-cache /site/.sass-cache
+
 WORKDIR /site
 
 EXPOSE 4242
