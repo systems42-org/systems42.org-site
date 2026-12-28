@@ -84,8 +84,8 @@
       o[0] - m[0] * a[0] - m[2] * a[1], o[1] - m[1] * a[0] - m[3] * a[1]).join(' ') + ')');
   };
 
-  // A loop of the first act: its ring is drawn from the start to the arrow head, then the name and the
-  // dots appear. The ring is the arc of the SVG, 292 degrees around (244 80).
+  // A loop of the first act: its ring is drawn from the start to the arrow head. The dots set out
+  // with it from the same point, the green one first, the blue one slower behind it. The ring is the arc of the SVG, 292 degrees around (244 80).
   function Ring(group, drawn) {
     this.group = group; this.drawn = drawn;
     this.path = group.querySelector('.ring');
@@ -101,8 +101,13 @@
       'M' + (CX + 120 * Math.cos(a)) + ' ' + (80 + 120 * Math.sin(a)) +
       ' A120 120 0 ' + (span > 180 ? 1 : 0) + ' 1 ' + (CX + 120 * Math.cos(b)) + ' ' + (80 + 120 * Math.sin(b)));
     this.words.style.opacity = ease(ramp(t, [this.drawn[0] + .4, this.drawn[0] + 1.2]));
-    var dots = ease(ramp(t, [this.drawn[1], this.drawn[1] + .6]));
-    this.dots.forEach(function (d) { d.style.opacity = dots; });
+    var since = t - this.drawn[0];
+    this.dots.forEach(function (d, i) {
+      var run = Math.max(0, since - i * .5);
+      var way = Math.min(run * (i ? 20 : 30), u < 1 ? span : Infinity);   // degrees, never ahead of the line
+      d.style.opacity = Math.min(1, run * 5);
+      d.style.transform = 'rotate(' + (start - 270 + way) + 'deg)';       // the SVG has the dots at the top
+    });
   };
 
   var loops = svg.querySelector('.act-loops');
@@ -160,10 +165,11 @@
     self.head.setAttribute('transform', 'translate(' + a[0] + ' ' + a[1] + ') rotate(' + angle + ') scale(' + a[2] + ')');
     place(self.head, last[2]);
 
-    var since = t - self.drawn[1] - .3, v = Math.max(0, since) / 3.2 % 1, d = self.at(ease(v)), s = project(d);
+    // The dot sets out with the arrow, a little slower than its head, and then runs again and again.
+    var since = t - self.drawn[0], v = Math.max(0, since) / ((self.drawn[1] - self.drawn[0]) * 1.25) % 1, d = self.at(ease(v)), s = project(d);
     show(self.dot, since > 0);
     self.dot.setAttribute('cx', s[0]); self.dot.setAttribute('cy', s[1]); self.dot.setAttribute('r', 5 * s[2]);
-    self.dot.style.opacity = Math.min(1, v * 10, (1 - v) * 10);
+    self.dot.style.opacity = Math.min(1, v * 20, (1 - v) * 10);
     place(self.dot, d[2]);
 
     // The words stand above the far end of the arrow and turn with the coin: narrow, then wide again.

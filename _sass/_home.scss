@@ -30,6 +30,7 @@
 }
 @keyframes hl-still{to{visibility:visible}}
 @keyframes hl-enter{from{opacity:0}}
+.hero-loops.is-3d .orbit{animation:none}
 .hero-loops .edge{fill:var(--on-ink-muted);stroke:var(--on-ink);stroke-width:1;stroke-linejoin:round}
 .hero-loops .arrows line{stroke:var(--on-ink);stroke-linecap:round}
 .hero-loops .halo{fill:none;stroke:var(--ink);stroke-width:0;stroke-linejoin:round}
