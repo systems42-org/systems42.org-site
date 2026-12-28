@@ -20,7 +20,7 @@ templates:
   # Right column, one line each. Markdown is allowed: *italics*.
   quote:
     - "*Humans decide.*"
-    - "*Agents do the clerical work:* sorting, linking, checking."
+    - "*Agents do the clerical work: sorting, linking, checking.*"
     - The spec is where both meet.
 
 loops:
