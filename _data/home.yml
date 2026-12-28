@@ -17,10 +17,10 @@ templates:
     - "**Only you and your team decide.** Agents don't silently guess. They raise gaps, conflicts and assumptions. You resolve them immediately or later."
     - Agents build from the spec. Code and tests trace back to your requirements and architecture decisions.
     - Created by Peter Hruschka, Peter Gerstbach and Gernot Starke, the people behind req42 and arc42.
-  # Right column, one line each. The first line is set in italics.
+  # Right column, one line each. Markdown is allowed: *italics*.
   quote:
-    - Humans decide.
-    - "Agents do the clerical work: sorting, linking, checking."
+    - "*Humans decide.*"
+    - "*Agents do the clerical work:* sorting, linking, checking."
     - The spec is where both meet.
 
 loops:
