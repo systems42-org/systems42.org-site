@@ -20,8 +20,10 @@
 .hero-loops .name{font-family:var(--display);font-size:27px;fill:var(--on-ink);text-anchor:middle}
 .hero-loops .driver{font-family:var(--body);font-size:16px;font-weight:600;fill:var(--on-ink-muted);text-anchor:middle}
 // 3D and second act: assets/js/hero-coin.js (timing there). Without the script the second act stays hidden.
-.hero-loops .face-code,.hero-loops .act-code{display:none}
-.hero-loops.is-3d .face-code,.hero-loops.is-3d .act-code{display:inline}
+.hero-loops .face-code,.hero-loops .act-code,.hero-loops .box-names{display:none}
+.hero-loops.is-3d .face-code,.hero-loops.is-3d .act-code,.hero-loops.is-3d .box-names{display:inline}
+.hero-loops .box-names{font-family:var(--body);font-size:34px;font-weight:800;fill:var(--ink);text-anchor:middle}
+.hero-loops.is-close{mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
 // The script starts with the spec alone: hide the still figure until then, so that it does not flash.
 // If the script never comes, the figure appears after 3s.
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference){

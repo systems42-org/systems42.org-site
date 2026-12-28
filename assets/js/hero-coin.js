@@ -1,4 +1,5 @@
-// Hero figure of the home page (_includes/hero-loops.svg) in 3D. First act: the spec stands alone and
+// Hero figure of the home page (_includes/hero-loops.svg) in 3D. Opening, once: close up on two
+// cells of the spec, req42 and arc42, then the view zooms out to the whole spec. First act: the spec stands alone and
 // large, steps back, and the three loops draw themselves around it, one after the other. Second act:
 // the loops fade, the spec grows again, turns over and shows the code on its back. Two arrows run from one face around the edge to the other, without touching the
 // coin: Implement (spec to code), Recover (code to spec).
@@ -19,6 +20,11 @@
   var TILT_LOOPS = 7 * DEG, NOD = 4 * DEG, TILT_CODE = 25 * DEG;   // how far we look from above
   var STEPS = 44;             // segments per arrow
 
+  // Opening, before the timeline starts at 0: hold, then zoom out until the first loop begins.
+  var OPENING = -2.4, ZOOM_OUT = [-.7, 2.7], NAMES_OUT = [-.5, .7];
+  var CLOSE = 14;             // how much larger everything is at the start
+  var FOCUS = [0, 7.6, DEPTH];   // the point between the two cells
+
   // Timeline in seconds, then again from the start.
   var LENGTH = 28;
   var STEP_BACK = [1.6, 3], LOOPS_IN = [[2.7, 4.3], [4.4, 6], [6.1, 7.7]], LOOPS_OUT = [13, 13.7];   // Capture, Inspect, Resolve
@@ -37,13 +43,14 @@
 
   // Point of the coin's own space (x right, y down, z towards the viewer) to the viewBox.
   var turn = {}, tilt = {}, size = 1;
+  var zoom = 1, shift = [0, 0];
   function project(point) {
     var p = [point[0] * size, point[1] * size, point[2] * size];
     var x = p[0] * turn.c - p[2] * turn.s, z = p[0] * turn.s + p[2] * turn.c;
     var y = p[1] * tilt.c + z * tilt.s;
     z = z * tilt.c - p[1] * tilt.s;
     var k = FOCAL / (FOCAL - z);
-    return [CX + x * k, CY + y * k, k];
+    return [CX + x * k * zoom + shift[0], CY + y * k * zoom + shift[1], k];
   }
   function polygon(points) {
     return 'M' + points.map(function (p) { return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }).join('L') + 'Z';
@@ -72,16 +79,19 @@
       rect.replaceWith(path);
       return { path: path, points: points };
     });
-    this.label = group.querySelector('text');
-    var lx = +this.label.getAttribute('x'), ly = +this.label.getAttribute('y');
-    this.anchor = [lx, ly, at(lx, ly), at(lx + 1, ly), at(lx, ly + 1)];
+    this.labels = Array.prototype.map.call(group.querySelectorAll('text'), function (text) {
+      var x = +text.getAttribute('x'), y = +text.getAttribute('y');
+      return { text: text, x: x, y: y, scale: +(text.getAttribute('data-scale') || 1), at: [at(x, y), at(x + 1, y), at(x, y + 1)] };
+    });
   }
   Face.prototype.draw = function () {
     this.shapes.forEach(function (s) { s.path.setAttribute('d', polygon(s.points.map(project))); });
-    var a = this.anchor, o = project(a[2]), i = project(a[3]), j = project(a[4]);
-    var m = [i[0] - o[0], i[1] - o[1], j[0] - o[0], j[1] - o[1]];
-    this.label.setAttribute('transform', 'matrix(' + m.concat(
-      o[0] - m[0] * a[0] - m[2] * a[1], o[1] - m[1] * a[0] - m[3] * a[1]).join(' ') + ')');
+    this.labels.forEach(function (l) {
+      var o = project(l.at[0]), i = project(l.at[1]), j = project(l.at[2]);
+      var m = [i[0] - o[0], i[1] - o[1], j[0] - o[0], j[1] - o[1]].map(function (v) { return v * l.scale; });
+      l.text.setAttribute('transform', 'matrix(' + m.concat(
+        o[0] - m[0] * l.x - m[2] * l.y, o[1] - m[1] * l.x - m[3] * l.y).join(' ') + ')');
+    });
   };
 
   // A loop of the first act: its ring is drawn from the start to the arrow head. The dots set out
@@ -187,8 +197,23 @@
   ];
   var words = svg.querySelector('.act-code');
 
-  function draw(t) {
-    var up = 1 - ease(ramp(t, STEP_BACK)) + ease(ramp(t, STEP_UP));
+  var names = svg.querySelector('.box-names');
+  // The camera of the opening: near the two cells, then back to the plain view.
+  function camera(t, opening) {
+    var near = opening ? 1 - ease(ramp(t, ZOOM_OUT)) : 0;
+    zoom = 1; shift = [0, 0];
+    if (near) {
+      var f = project(FOCUS);
+      zoom = Math.pow(CLOSE, near);
+      shift = [(CX - f[0]) * zoom * near, (CY - f[1]) * zoom * near + 30 * near];
+    }
+    svg.classList.toggle('is-close', zoom > 3);   // fades the edges while the spec is larger than the figure
+    names.style.display = opening && t < NAMES_OUT[1] ? '' : 'none';
+    names.style.opacity = 1 - ease(ramp(t, NAMES_OUT));
+  }
+
+  function draw(t, opening) {
+    var up = opening && t < STEP_BACK[1] ? 0 : 1 - ease(ramp(t, STEP_BACK)) + ease(ramp(t, STEP_UP));
     // Both swings fit a whole number of times into the timeline, so it repeats without a jump.
     var beat = 2 * Math.PI * t / LENGTH, sway = SWAY * (1 - .5 * up) * Math.sin(4 * beat);
     var angle = sway + Math.PI * (ease(ramp(t, TURN_TO_CODE)) + ease(ramp(t, TURN_TO_SPEC)));
@@ -196,6 +221,7 @@
     turn = { c: Math.cos(angle), s: Math.sin(angle) };
     tilt = { c: Math.cos(above), s: Math.sin(above) };
     size = 1 + (GROWN - 1) * up;
+    camera(t, opening);
 
     // The loops lean half as far as the coin, so their names stay easy to read.
     loops.style.opacity = 1 - ease(ramp(t, LOOPS_OUT));
@@ -237,14 +263,15 @@
   });
 
   svg.classList.add('is-3d');
-  draw(0);
+  draw(OPENING, true);
 
   // The clock runs only while the figure is on screen.
-  var clock = 0, previous = 0, frame = 0;
+  var clock = OPENING, opening = true, previous = 0, frame = 0;
   function tick(now) {
-    clock = (clock + Math.min(100, now - (previous || now)) / 1000) % LENGTH;
+    clock += Math.min(100, now - (previous || now)) / 1000;
+    if (clock >= LENGTH) { clock -= LENGTH; opening = false; }
     previous = now;
-    draw(clock);
+    draw(clock, opening);
     frame = requestAnimationFrame(tick);
   }
   new IntersectionObserver(function (entries) {

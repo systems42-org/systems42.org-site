@@ -37,7 +37,7 @@ The `Makefile` finds the engine itself (`docker/engine.sh`): it takes the one th
 | Colour and type tokens | `_sass/_tokens.scss` |
 | Container setup (Docker or Podman) | `docker/` (Dockerfile, engine.sh, entrypoint); driven by the `Makefile` |
 | Seminar description and flyers | `_data/course/de.yml` and `en.yml` (text, agenda, key facts; shared by the flyers and /training/), `_flyers/*.md` (one per language), layout `flyer`, styles `_sass/_flyer-sheet.scss`; dates from `_data/events.yml` |
-| Hero figure of the home page | `_includes/hero-loops.svg` (first the spec alone, then the three loops around it one after the other, then the spec turns over like a coin to the code, with Implement and Recover as arrows around its edge). `assets/js/hero-coin.js` puts both parts in 3D and times them; styles under `.hero-loops` in `_sass/_home.scss`. Its loop names and drivers repeat `_data/home.yml` by hand |
+| Hero figure of the home page | `_includes/hero-loops.svg` (it opens close up on two cells, req42 and arc42, and zooms out; first the spec alone, then the three loops around it one after the other, then the spec turns over like a coin to the code, with Implement and Recover as arrows around its edge). `assets/js/hero-coin.js` puts both parts in 3D and times them; styles under `.hero-loops` in `_sass/_home.scss`. Its loop names and drivers repeat `_data/home.yml` by hand |
 | Loop diagrams | `_includes/loops/*.svg` (inlined so they take the page colours); originals in `assets/img/loops/` |
 
 Colour rule: blue is arc42 and architecture, green is req42 and requirements, the gradient marks where both meet. The scales are derived from the helix logo; what each step (100 to 700) is for is described at the top of `_sass/_tokens.scss`.
