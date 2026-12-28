@@ -22,10 +22,10 @@ layout: default
   <div class="wrap two">
     <div class="stack prose">
       <h2>{{ h.templates.headline }}</h2>
-      <p class="lede">{{ h.templates.lede }}</p>
-      {% for p in h.templates.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      <p class="lede"><strong>{{ h.templates.lede }}</strong></p>
+      {% for p in h.templates.paragraphs %}{{ p | markdownify }}{% endfor %}
     </div>
-    <blockquote class="quote"><em>{{ h.templates.quote_em }}</em> {{ h.templates.quote_rest }}<span class="who">{{ h.templates.quote_who }}</span></blockquote>
+    <blockquote class="quote">{% for q in h.templates.quote %}{% unless forloop.first %}<br>{% endunless %}{{ q | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endfor %}</blockquote>
   </div>
 </section>
 
