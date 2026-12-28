@@ -9,27 +9,48 @@
   Styles: _sass/_home.scss (.hero-loops).
 {% endcomment %}
 <svg class="hero-loops" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 460" role="img" aria-labelledby="t-hero-loops">
-  <title id="t-hero-loops">Three loops run through one spec of seventeen sections: Capture (AI, started by a human), Inspect (AI, scheduled or on demand) and Resolve (humans and AI together).</title>
+  <title id="t-hero-loops">Three loops run through one spec of seventeen sections: Capture (AI, started by a human), Inspect (AI, scheduled or on demand) and Resolve (humans and AI together). Then the spec turns over like a coin and shows the code on its other side: Implement leads from spec to code, Recover from code to spec.</title>
   <defs>
     <marker id="hl-arrow" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 16 16"><path class="head" d="M3 2 L12 8 L3 14"/></marker>
   </defs>
 
-  <g class="l1" transform="rotate(300 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
-  <g class="l2" transform="rotate(60 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g></g>
-  <g class="l3" transform="rotate(180 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
-
-  <rect class="tile" x="190" y="160" width="108" height="80" rx="9"/>
-  <text class="tile-label" x="244" y="179">One spec</text>
-  <g class="cells">
-    <g class="req"><rect x="199" y="186" width="12" height="12" rx="2.5"/><rect x="214.6" y="186" width="12" height="12" rx="2.5"/><rect x="230.2" y="186" width="12" height="12" rx="2.5"/><rect x="199" y="201.6" width="12" height="12" rx="2.5"/><rect x="214.6" y="201.6" width="12" height="12" rx="2.5"/><rect x="230.2" y="201.6" width="12" height="12" rx="2.5"/></g>
-    <g class="arc"><rect x="245.8" y="186" width="12" height="12" rx="2.5"/><rect x="261.4" y="186" width="12" height="12" rx="2.5"/><rect x="277" y="186" width="12" height="12" rx="2.5"/><rect x="245.8" y="201.6" width="12" height="12" rx="2.5"/><rect x="261.4" y="201.6" width="12" height="12" rx="2.5"/><rect x="277" y="201.6" width="12" height="12" rx="2.5"/></g>
-    <g class="fuse"><rect x="199" y="217.2" width="12" height="12" rx="2.5"/><rect x="214.6" y="217.2" width="12" height="12" rx="2.5"/><rect x="230.2" y="217.2" width="12" height="12" rx="2.5"/><rect x="245.8" y="217.2" width="12" height="12" rx="2.5"/><rect x="261.4" y="217.2" width="12" height="12" rx="2.5"/><rect x="277" y="217.2" width="12" height="12" rx="2.5"/></g>
+  <!-- First act: the three loops. -->
+  <g class="act-loops">
+    <g class="act-loop">
+      <g class="l1" transform="rotate(300 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
+      <g class="words"><text class="name" x="116" y="120">Capture</text><text class="driver" y="144"><tspan x="116">AI, started</tspan><tspan x="116" dy="19">by a human</tspan></text></g>
+    </g>
+    <g class="act-loop">
+      <g class="l2" transform="rotate(60 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g></g>
+      <g class="words"><text class="name" x="372" y="120">Inspect</text><text class="driver" y="144"><tspan x="372">AI, scheduled</tspan><tspan x="372" dy="19">or on demand</tspan></text></g>
+    </g>
+    <g class="act-loop">
+      <g class="l3" transform="rotate(180 244 200)"><path class="ring" d="M176.9 179.5 A120 120 0 1 1 311.1 179.5"/><g class="orbit"><circle class="dot" cx="244" cy="-40" r="5.5"/></g><g class="orbit o2"><circle class="dot blue" cx="244" cy="-40" r="5.5"/></g></g>
+      <g class="words"><text class="name" x="244" y="352">Resolve</text><text class="driver" y="376"><tspan x="244">Humans and AI</tspan><tspan x="244" dy="19">together</tspan></text></g>
+    </g>
   </g>
 
-  <text class="name" x="116" y="120">Capture</text>
-  <text class="driver" y="144"><tspan x="116">AI, started</tspan><tspan x="116" dy="19">by a human</tspan></text>
-  <text class="name" x="372" y="120">Inspect</text>
-  <text class="driver" y="144"><tspan x="372">AI, scheduled</tspan><tspan x="372" dy="19">or on demand</tspan></text>
-  <text class="name" x="244" y="352">Resolve</text>
-  <text class="driver" y="376"><tspan x="244">Humans and AI</tspan><tspan x="244" dy="19">together</tspan></text>
+  <!-- The coin: the spec on the front, the code on the back. -->
+  <g class="coin">
+    <g class="face-spec">
+      <rect class="tile" x="190" y="160" width="108" height="80" rx="9"/>
+      <text class="tile-label" x="244" y="179">One spec</text>
+      <g class="cells">
+        <g class="req"><rect x="199" y="186" width="12" height="12" rx="2.5"/><rect x="214.6" y="186" width="12" height="12" rx="2.5"/><rect x="230.2" y="186" width="12" height="12" rx="2.5"/><rect x="199" y="201.6" width="12" height="12" rx="2.5"/><rect x="214.6" y="201.6" width="12" height="12" rx="2.5"/><rect x="230.2" y="201.6" width="12" height="12" rx="2.5"/></g>
+        <g class="arc"><rect x="245.8" y="186" width="12" height="12" rx="2.5"/><rect x="261.4" y="186" width="12" height="12" rx="2.5"/><rect x="277" y="186" width="12" height="12" rx="2.5"/><rect x="245.8" y="201.6" width="12" height="12" rx="2.5"/><rect x="261.4" y="201.6" width="12" height="12" rx="2.5"/><rect x="277" y="201.6" width="12" height="12" rx="2.5"/></g>
+        <g class="fuse"><rect x="199" y="217.2" width="12" height="12" rx="2.5"/><rect x="214.6" y="217.2" width="12" height="12" rx="2.5"/><rect x="230.2" y="217.2" width="12" height="12" rx="2.5"/><rect x="245.8" y="217.2" width="12" height="12" rx="2.5"/><rect x="261.4" y="217.2" width="12" height="12" rx="2.5"/><rect x="277" y="217.2" width="12" height="12" rx="2.5"/></g>
+      </g>
+    </g>
+    <g class="face-code">
+      <rect class="tile" x="190" y="160" width="108" height="80" rx="9"/>
+      <text class="tile-label" x="244" y="179">Code</text>
+      <rect class="req" x="199" y="186" width="28" height="6" rx="3"/><rect class="arc" x="231" y="186" width="42" height="6" rx="3"/><rect class="arc" x="209" y="195.3" width="20" height="6" rx="3"/><rect class="fuse" x="233" y="195.3" width="46" height="6" rx="3"/><rect class="req" x="209" y="204.6" width="36" height="6" rx="3"/><rect class="fuse" x="249" y="204.6" width="18" height="6" rx="3"/><rect class="fuse" x="219" y="213.9" width="24" height="6" rx="3"/><rect class="req" x="247" y="213.9" width="42" height="6" rx="3"/><rect class="arc" x="199" y="223.2" width="18" height="6" rx="3"/>
+    </g>
+  </g>
+
+  <!-- Second act: the names of the two arrows. assets/js/hero-coin.js draws the arrows and places the names. -->
+  <g class="act-code">
+    <g class="implement"><text class="name">Implement</text><text class="driver" y="22">From spec to code</text></g>
+    <g class="recover"><text class="name">Recover</text><text class="driver" y="22">From code to spec</text></g>
+  </g>
 </svg>

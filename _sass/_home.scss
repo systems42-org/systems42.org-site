@@ -2,7 +2,7 @@
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,48px);align-items:center;padding-block:clamp(40px,6vw,72px)}
 .hero p{color:var(--on-ink-muted);font-size:1.25rem;max-width:34em;margin-top:.9em}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:1.4em}
-// Hero figure: three loops through one spec (_includes/hero-loops.svg).
+// Hero figure: three loops through one spec, then spec and code as two sides of a coin (_includes/hero-loops.svg).
 .hero .figure{justify-self:end;width:min(100%,500px)}
 .hero-loops{display:block;width:100%;height:auto;overflow:visible}
 .hero-loops .ring{fill:none;stroke:var(--on-ink);stroke-width:2.5;stroke-linecap:round;marker-end:url(#hl-arrow)}
@@ -19,6 +19,20 @@
 .hero-loops .req{fill:var(--req-400)} .hero-loops .arc{fill:var(--arc-400)} .hero-loops .fuse{fill:var(--fuse-400)}
 .hero-loops .name{font-family:var(--display);font-size:27px;fill:var(--on-ink);text-anchor:middle}
 .hero-loops .driver{font-family:var(--body);font-size:16px;font-weight:600;fill:var(--on-ink-muted);text-anchor:middle}
+// 3D and second act: assets/js/hero-coin.js (timing there). Without the script the second act stays hidden.
+.hero-loops .face-code,.hero-loops .act-code{display:none}
+.hero-loops.is-3d .face-code,.hero-loops.is-3d .act-code{display:inline}
+// The script starts with the spec alone: hide the still figure until then, so that it does not flash.
+// If the script never comes, the figure appears after 3s.
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .hero-loops:not(.is-3d){visibility:hidden;animation:hl-still 0s 3s forwards}
+  .hero-loops.is-3d{animation:hl-enter .6s ease-out}
+}
+@keyframes hl-still{to{visibility:visible}}
+@keyframes hl-enter{from{opacity:0}}
+.hero-loops .edge{fill:var(--on-ink-muted);stroke:var(--on-ink);stroke-width:1;stroke-linejoin:round}
+.hero-loops .arrows line{stroke:var(--on-ink);stroke-linecap:round}
+.hero-loops .halo{fill:none;stroke:var(--ink);stroke-width:0;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.hero-loops .orbit{animation:none} .hero-loops .o2{transform:rotate(160deg)}}
 .hero .meta{margin-top:1.6em;text-wrap:balance;font-size:.95rem;color:var(--on-ink-muted)}
 .hero .meta b{color:var(--req-400);font-weight:700}
