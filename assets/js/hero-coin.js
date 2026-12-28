@@ -20,11 +20,11 @@
   var STEPS = 44;             // segments per arrow
 
   // Timeline in seconds, then again from the start.
-  var LENGTH = 28.5;
+  var LENGTH = 28;
   var STEP_BACK = [1.6, 3], LOOPS_IN = [[2.7, 4.3], [4.4, 6], [6.1, 7.7]], LOOPS_OUT = [13, 13.7];   // Capture, Inspect, Resolve
   var STEP_UP = [13.1, 14.6];
-  var TURN_TO_CODE = [15, 17.4], TURN_TO_SPEC = [21.8, 24.2];
-  var ARROWS_OUT = [27.1, 27.9];
+  var TURN_TO_CODE = [15, 17.4], TURN_TO_SPEC = [20.8, 23.2];
+  var ARROWS_OUT = [26.6, 27.4];
 
   function el(name, cls, parent) {
     var e = document.createElementNS(NS, name);
@@ -180,9 +180,10 @@
       CX + (tip[0] - CX) * .82, 92 - 26 * turn.s * turn.s].join(' ') + ')');
     self.words.style.opacity = ease(ramp(t, [self.drawn[0] + .2, self.drawn[0] + .9]));
   };
+  // Each arrow sets out just before its turn, so that they read one after the other.
   var arrows = [
     new Arrow(svg.querySelector('.implement'), 1, [14.1, 17.2], 'dot'),
-    new Arrow(svg.querySelector('.recover'), -1, [18.2, 20.8], 'dot blue')
+    new Arrow(svg.querySelector('.recover'), -1, [19.9, 23], 'dot blue')
   ];
   var words = svg.querySelector('.act-code');
 
