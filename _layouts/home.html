@@ -24,7 +24,7 @@ layout: default
       <p class="lede"><strong>{{ h.templates.lede }}</strong></p>
       {% for p in h.templates.paragraphs %}{{ p | markdownify }}{% endfor %}
     </div>
-    <blockquote class="quote">{% for q in h.templates.quote %}{% if forloop.first %}<em>{{ q }}</em>{% else %}<br>{{ q }}{% endif %}{% endfor %}</blockquote>
+    <blockquote class="quote">{% for q in h.templates.quote %}{% unless forloop.first %}<br>{% endunless %}{{ q | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% endfor %}</blockquote>
   </div>
 </section>
 
