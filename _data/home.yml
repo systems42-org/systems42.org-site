@@ -9,14 +9,19 @@ hero:
 
 templates:
   headline: Proven templates. AI-powered execution.
-  lede: AI agents generate code fast. What they lack is a lasting record of what the system must do and how it is built. The spec is that record.
+  lede: Build on a spec you can trust.
+  # Markdown is allowed in the paragraphs.
   paragraphs:
-    - The spec is a set of plain markdown files, structured by the req42 and arc42 templates and versioned in git. Agents read it before they generate and test code, so code can be traced back to a requirement or an architecture decision.
-    - People set the goals, the constraints and the decisions that matter. Agents do the writing, the checking and the implementation. The templates give both the same structure to work in.
-    - systems42 comes from Peter Hruschka, Peter Gerstbach and Gernot Starke, the people behind req42 and arc42.
-  quote_em: Strategic decisions stay human. Tactical execution goes agentic.
-  quote_rest: The templates keep both in step.
-  quote_who: The systems42 idea in short
+    - The open-source framework systems42 helps you create a rock-solid specification as the basis for everything the agents build. The spec, not the code, is the single source of truth.
+    - Enter any information (meeting notes, sketches, emails, ...) and let agents sort it into 17 (highly cross-referenced) sections based on the proven templates of req42 and arc42.
+    - "**Only you and your team decide.** Agents don't silently guess. They raise gaps, conflicts and assumptions. You resolve them immediately or later."
+    - Agents build from the spec. Code and tests trace back to your requirements and architecture decisions.
+    - Created by Peter Hruschka, Peter Gerstbach and Gernot Starke, the people behind req42 and arc42.
+  # Right column, one line each. The first line is set in italics.
+  quote:
+    - Humans decide.
+    - "Agents do the clerical work: sorting, linking, checking."
+    - The spec is where both meet.
 
 loops:
   headline: Three loops keep the spec alive.

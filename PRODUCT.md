@@ -24,7 +24,7 @@ What we want to learn: which of these groups actually show interest (seminar reg
 
 ## Product Purpose
 
-systems42.org is the public website of systems42, an open-source approach to agentic engineering built on the req42 and arc42 templates. Requirements and architecture live in one spec of seventeen sections, kept as a markdown wiki that AI agents read, fill, check and implement.
+systems42.org is the public website of systems42, an open-source framework for agentic engineering built on the req42 and arc42 templates. Requirements and architecture live in one spec of seventeen sections, kept as a markdown wiki that AI agents read, fill, check and implement.
 
 The systems42 Starter Kit is publicly available on GitHub. The site helps visitors understand the idea (the templates, the three loops Capture, Inspect and Resolve, and the single spec) and try it in their own projects.
 
