@@ -1,14 +1,17 @@
-// Hero figure of the home page (_includes/hero-loops.svg) in 3D. Opening, once: close up on two
-// cells of the spec, req42 and arc42, then the view zooms out to the whole spec. First act: the spec stands alone and
-// large, steps back, and the three loops draw themselves around it, one after the other. Second act:
-// the loops fade, the spec grows again, turns over and shows the code on its back. Two arrows run from one face around the edge to the other, without touching the
-// coin: Implement (spec to code), Recover (code to spec).
-// The shapes come from the SVG; this script only projects them. Without it, or with reduced motion,
-// the figure stays with the three loops, flat and still.
+// Hero figure of the home page (_includes/hero-loops.svg) in 3D.
+// Opening, once: close up on two cells of the spec, req42 and arc42, then the view zooms out.
+// First act: the three loops draw themselves around the spec, one after the other.
+// Second act: the loops fade, the spec grows, turns over and shows the code on its back. Two arrows
+// run from one face around the edge to the other, without touching the coin: Implement (spec to
+// code), Recover (code to spec). Later rounds start with the spec alone and large.
+// The shapes come from the SVG; this script only projects them. Without it the figure stays with the
+// three loops, flat, with the dots running (CSS). With reduced motion nothing moves at all.
 (function () {
   'use strict';
   var svg = document.querySelector('.hero-loops');
-  if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!svg || reduced.matches || !window.IntersectionObserver) return;
+  var plain = svg.cloneNode(true);   // to go back to when reduced motion is switched on later
 
   var NS = 'http://www.w3.org/2000/svg';
   var CX = 244, CY = 200;     // centre of the coin in the viewBox
@@ -95,7 +98,8 @@
   };
 
   // A loop of the first act: its ring is drawn from the start to the arrow head. The dots set out
-  // with it from the same point, the green one first, the blue one slower behind it. The ring is the arc of the SVG, 292 degrees around (244 80).
+  // with it from the same point, the green one first, the blue one slower behind it. The ring is the
+  // arc of the SVG, 292 degrees around (244 80).
   function Ring(group, drawn) {
     this.group = group; this.drawn = drawn;
     this.path = group.querySelector('.ring');
@@ -134,8 +138,9 @@
 
   // An arrow lies in the plane y = 0, at right angles to the coin. side 1 leaves the spec and runs
   // around the right edge to the code; side -1 is the same turned by 180 degrees.
+  function show(e, on) { e.style.display = on ? '' : 'none'; }
   function Arrow(words, side, drawn, dotClass) {
-    this.words = words; this.side = side; this.drawn = drawn;
+    this.words = words; this.side = side; this.drawn = drawn; this.waiting = false;
     this.lines = [];
     for (var i = 0; i < STEPS; i++) this.lines.push(el('line', null, behind));
     this.head = el('path', 'head', behind);
@@ -152,12 +157,18 @@
   };
   Arrow.prototype.draw = function (t, specInFront) {
     var self = this, u = ease(ramp(t, this.drawn));
+    // Before its time an arrow is hidden once and then left alone.
+    if (t <= this.drawn[0]) {
+      if (!this.waiting) this.lines.concat(this.head, this.dot, this.words).forEach(function (e) { show(e, false); });
+      this.waiting = true;
+      return;
+    }
+    if (this.waiting) { show(this.words, true); show(this.dot, true); this.waiting = false; }
     // The half on the side of the visible face is before the coin, the other half behind it.
     function place(e, z) {
       var layer = (z > 0) === specInFront ? before : behind;
       if (e.parentNode !== layer) layer.appendChild(e);
     }
-    function show(e, on) { e.style.display = on ? '' : 'none'; }
     var last = self.at(0), a = project(last);
     self.lines.forEach(function (line, i) {
       var p = self.at(u * (i + 1) / STEPS), b = project(p);
@@ -176,8 +187,8 @@
     place(self.head, last[2]);
 
     // The dot sets out with the arrow, a little slower than its head, and then runs again and again.
-    var since = t - self.drawn[0], v = Math.max(0, since) / ((self.drawn[1] - self.drawn[0]) * 1.25) % 1, d = self.at(ease(v)), s = project(d);
-    show(self.dot, since > 0);
+    var since = t - self.drawn[0], v = since / ((self.drawn[1] - self.drawn[0]) * 1.25) % 1;
+    var d = self.at(ease(v)), s = project(d);
     self.dot.setAttribute('cx', s[0]); self.dot.setAttribute('cy', s[1]); self.dot.setAttribute('r', 5 * s[2]);
     self.dot.style.opacity = Math.min(1, v * 20, (1 - v) * 10);
     place(self.dot, d[2]);
@@ -265,8 +276,9 @@
   svg.classList.add('is-3d');
   draw(OPENING, true);
 
-  // The clock runs only while the figure is on screen.
+  // The clock runs only while the figure is on screen and not paused.
   var clock = OPENING, opening = true, previous = 0, frame = 0;
+  var visible = false, paused = false;
   function tick(now) {
     clock += Math.min(100, now - (previous || now)) / 1000;
     if (clock >= LENGTH) { clock -= LENGTH; opening = false; }
@@ -274,9 +286,53 @@
     draw(clock, opening);
     frame = requestAnimationFrame(tick);
   }
-  new IntersectionObserver(function (entries) {
-    var visible = entries[entries.length - 1].isIntersecting;
+  function run() {
     cancelAnimationFrame(frame); previous = 0;
-    if (visible) frame = requestAnimationFrame(tick);
-  }).observe(svg);
+    if (visible && !paused) frame = requestAnimationFrame(tick);
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    visible = entries[entries.length - 1].isIntersecting;
+    run();
+  });
+  observer.observe(svg);
+
+  // Two quiet buttons: pause or play, and restart with the opening.
+  var controls = document.createElement('div');
+  controls.className = 'hero-controls';
+  function button(onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.addEventListener('click', onClick);
+    return controls.appendChild(b);
+  }
+  function face(b, label, icon) {
+    b.title = label;
+    b.setAttribute('aria-label', label);
+    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="' + icon + '"/></svg>';
+  }
+  function setPaused(on) {
+    paused = on;
+    face(toggle, on ? 'Play animation' : 'Pause animation', on ? 'M5 3 L13 8 L5 13 Z' : 'M5.5 3.5 V12.5 M10.5 3.5 V12.5');
+    run();
+  }
+  var toggle = button(function () { setPaused(!paused); });
+  var restart = button(function () {
+    clock = OPENING; opening = true;
+    draw(clock, opening);
+    setPaused(false);
+  });
+  face(restart, 'Restart animation', 'M3.2 6 A5.2 5.2 0 1 1 2.8 9 M3 2.6 V6.2 H6.6');
+  setPaused(false);
+  svg.parentNode.insertBefore(controls, svg.nextSibling);
+
+  // Reduced motion switched on while the page is open: stop, and put the plain figure back.
+  reduced.addEventListener('change', function stop() {
+    if (!reduced.matches) return;
+    reduced.removeEventListener('change', stop);
+    observer.disconnect();
+    controls.remove();
+    cancelAnimationFrame(frame);
+    plain.style.visibility = 'visible';   // the style sheet hides a figure that waits for this script
+    svg.replaceWith(plain);
+  });
 })();
