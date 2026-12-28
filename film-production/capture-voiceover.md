@@ -8,7 +8,7 @@ The player then shows a sound toggle and keeps the track in sync when viewers se
 
 Voices: **Narrator**, **Agent** (calm, slightly synthetic), **You** (the human reviewer).
 Timecodes are where each line should *start*; the window shows how much room it has.
-The narrator's lines follow the on-screen captions; where a caption is longer, the narrator says the short form.
+The film shows no captions. The narrator's lines follow the transcript under the player; where the transcript is longer, the narrator says the short form.
 
 | Start | Window | Voice | Line | On screen |
 |---|---|---|---|---|
