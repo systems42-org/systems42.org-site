@@ -64,7 +64,7 @@ Generate each line of the script on its own:
 2. Press **Generate**. Listen with headphones.
 3. Check the length shown on the player. It must be **shorter than the window** in the script.
    If it is longer, raise Speed to 1.1 and generate again. Still too long? Shorten the line,
-   here and in the film's `CAPTIONS` list, so captions and voice stay the same words.
+   here and in the film's transcript, so transcript and voice say the same.
 4. Not happy with the tone? Press Generate again. Each take sounds a little different; keep the
    best one.
 5. **Download** the take as MP3 and name it after the line: `01.mp3`, `02.mp3`, …
@@ -72,15 +72,15 @@ Generate each line of the script on its own:
 Tips for the text box:
 
 - Write “systems42” as **“systems forty-two”** in the text box, otherwise the voice may
-  say “systems four two”. The caption in the film stays “systems42”.
+  say “systems four two”. The transcript in the film stays “systems42”.
 - A question mark makes the voice go up at the end. That is wanted in lines 3 and 4.
 - If a word comes out wrong, write it as it sounds, for example “in-SPECT” if “Inspect” gets
-  the wrong stress. Only the text box changes, never the captions.
+  the wrong stress. Only the text box changes, never the transcript.
 
 
 ## 5. The script
 
-One voice: the **Narrator**. The on-screen captions are the same words.
+One voice: the **Narrator**. The film shows no captions; the transcript under the player says the same.
 “Start” is where the line must begin; “Window” is the most time it may take.
 
 | # | Start | Window | Say exactly | What the viewer sees |
@@ -137,7 +137,7 @@ Keep them quiet; they sit under the voice.
    `const VOICEOVER_SRC = '';` to `const VOICEOVER_SRC = 'inspect-voiceover.mp3';`
 3. Run `make dev` and open http://localhost:4242/idea/. The player now shows a **Sound off**
    button; browsers start videos muted, so viewers switch the sound on themselves.
-4. Check: play from the start, jump to each chapter, and confirm the voice follows the picture.
+4. Check: play from the start, drag the slider to a few places, and confirm the voice follows the picture.
 
 
 ## Voice used
