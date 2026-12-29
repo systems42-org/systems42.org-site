@@ -46,7 +46,7 @@ Marketing language does not suspend "Claim only what exists": benefits yes, inve
 - systems42 is made by the people who created req42 and arc42: Peter Hruschka, Peter Gerstbach and Gernot Starke.
 - It extends the two templates and does not replace them. Both have been in use for more than 20 years.
 - Division of work: strategic decisions stay human, tactical execution goes agentic. The templates keep both in sync.
-- Tagline: "Where AI meets engineering discipline."
+- Tagline: "AI agents build fast. Make sure they build the right thing."
 
 ## Operating Context
 
