@@ -1,11 +1,11 @@
 # All texts of the home page. Edit here, not in _layouts/home.html.
 hero:
-  headline: Where AI meets engineering discipline.
-  sub: Requirements and architecture in one spec of seventeen sections, kept as a markdown wiki that AI agents read, fill, check and implement. By the makers of req42 and arc42.
+  headline: AI agents build fast. Make sure they build the right thing.
+  sub: Code now changes faster than anyone updates the docs. systems42 keeps requirements and architecture in one living spec that agents help maintain and build from.
   primary: {label: Try the dashboard demo, url: "https://dashboard.systems42.org"}
   secondary: {label: Try the Starter Kit on GitHub, url: "https://github.com/systems42-org/systems42/releases/latest"}
   meta_prefix: "Open source ·"
-  meta_highlight: Starter Kit available
+  meta_highlight: By the makers of req42 and arc42
 
 templates:
   headline: Proven templates. AI-powered execution.
